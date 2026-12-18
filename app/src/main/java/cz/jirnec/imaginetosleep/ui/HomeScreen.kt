@@ -75,7 +75,7 @@ fun HomeScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            // Na nízkém displeji (nebo naležato) má přednost číselník.
+            // On a short screen (or in landscape) the time picker takes priority.
             if (LocalConfiguration.current.screenHeightDp >= 640) {
                 GlowingMoon()
                 Spacer(Modifier.height(24.dp))

@@ -26,7 +26,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import cz.jirnec.imaginetosleep.R
 
-/** Společný rám vedlejších obrazovek: záhlaví se šipkou zpět a rolovací obsah. */
+/** Common frame of secondary screens: a header with a back arrow and scrolling content. */
 @Composable
 fun SubScreen(
     title: String,

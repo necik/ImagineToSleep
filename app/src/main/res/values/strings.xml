@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name" translatable="false">Imagine To Sleep</string>
-    <string name="tagline">Imagine each word.\nLet the thoughts go.</string>
+    <string name="tagline">Imagine each word.\nDon\'t make a story of them.</string>
     <string name="hours">hours</string>
     <string name="minutes">minutes</string>
     <string name="fall_asleep">Fall asleep</string>
@@ -9,6 +9,7 @@
     <string name="about">About</string>
     <string name="back">Back</string>
     <string name="cancel">Cancel</string>
+    <string name="stop">Stop</string>
     <string name="pause">Pause</string>
     <string name="resume">Resume</string>
     <string name="remaining">remaining</string>
@@ -67,6 +68,8 @@
     <string name="author">Author</string>
     <string name="license">License</string>
     <string name="source_code">Source code</string>
+    <string name="technique">The technique</string>
+    <string name="technique_text">The app uses the cognitive shuffle technique (serial diverse imagining), described by Canadian cognitive scientist Luc Beaudoin. Picturing unrelated images mimics the scattered thoughts that naturally come before sleep and takes your mind off your worries.</string>
     <string name="how_to">How to use it</string>
     <string name="how_to_1">Lie down, close your eyes and put the phone aside. The screen may turn off.</string>
     <string name="how_to_2">When you hear a word, picture it. A cat: what colour is it, what is it doing?</string>

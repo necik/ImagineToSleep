@@ -4,8 +4,8 @@ import android.content.Context
 import kotlin.random.Random
 
 /**
- * Náhodný výběr bez opakování: slovo se vrátí, až když zazní všechna ostatní.
- * Po vyčerpání se začíná znovu v jiném pořadí, naposledy čtená slova ale ještě chvíli čekají.
+ * Random draw without repetition: a word comes back only after all the others have been read.
+ * When the deck runs out it starts again in a new order, but the most recent words wait a little longer.
  */
 class WordDeck(used: List<String>, private val random: Random = Random.Default) {
     private val _used = LinkedHashSet(used)

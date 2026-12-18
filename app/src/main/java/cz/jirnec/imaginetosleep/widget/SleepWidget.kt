@@ -13,7 +13,7 @@ import cz.jirnec.imaginetosleep.localized
 import cz.jirnec.imaginetosleep.sleep.SleepService
 import cz.jirnec.imaginetosleep.ui.formatDuration
 
-/** Jedno klepnutí spustí čtení s naposledy zadanou dobou, druhé ho ukončí. */
+/** One tap starts reading with the last chosen duration, another tap stops it. */
 class SleepWidget : AppWidgetProvider() {
 
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
@@ -36,7 +36,7 @@ class SleepWidget : AppWidgetProvider() {
                 PendingIntent.FLAG_IMMUTABLE,
             )
             return RemoteViews(context.packageName, R.layout.widget).apply {
-                setTextViewText(R.id.widget_title, texts.getString(if (running) R.string.cancel else R.string.fall_asleep))
+                setTextViewText(R.id.widget_title, texts.getString(if (running) R.string.stop else R.string.fall_asleep))
                 setTextViewText(
                     R.id.widget_sub,
                     if (running) texts.getString(R.string.notif_running)

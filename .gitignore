@@ -9,11 +9,11 @@
 .externalNativeBuild
 .cxx
 
-# Podpisové klíče a hesla – NIKDY necommitovat
+# Signing keys and passwords: NEVER commit
 /keystore.properties
 /release.jks
 *.jks
 *.keystore
 
-# Hotová APK
+# Built APKs
 *.apk

@@ -57,6 +57,8 @@ fun AboutScreen(onBack: () -> Unit) = SubScreen(stringResource(R.string.about), 
             }
         }
     }
+    item { SectionTitle(stringResource(R.string.technique)) }
+    item { GlassCard { Text(stringResource(R.string.technique_text), lineHeight = 24.sp) } }
     item { SectionTitle(stringResource(R.string.how_to)) }
     item { GlassCard { HowToSteps() } }
     item { SectionTitle(stringResource(R.string.sources)) }
@@ -90,7 +92,7 @@ private fun HowToSteps() = Column(verticalArrangement = Arrangement.spacedBy(18.
     }
 }
 
-/** Ukáže se jen při prvním spuštění. */
+/** Shown only on the first start. */
 @Composable
 fun IntroScreen(onDone: () -> Unit) = NightSky {
     Column(

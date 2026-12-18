@@ -63,7 +63,7 @@ private val colors = darkColorScheme(
     outlineVariant = Color(0xFF2E3058),
 )
 
-/** Zaoblené písmo Quicksand (SIL OFL) pro nadpisy a hlavní tlačítko. */
+/** The rounded Quicksand font (SIL OFL) for headings and the main button. */
 @OptIn(ExperimentalTextApi::class)
 val Rounded = FontFamily(
     listOf(FontWeight.Medium, FontWeight.Bold).map {
@@ -78,7 +78,7 @@ private val type = Typography().run {
     )
 }
 
-/** Velké číslice se stejnou šířkou, aby čas při odpočtu neposkakoval. */
+/** Large tabular digits so the countdown does not jump around. */
 val Digits = TextStyle(fontWeight = FontWeight.ExtraLight, fontFeatureSettings = "tnum")
 
 @Composable
@@ -86,7 +86,7 @@ fun SleepTheme(content: @Composable () -> Unit) = MaterialTheme(colorScheme = co
     CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onBackground, content = content)
 }
 
-/** Noční obloha. Při čtení je ztlumená téměř do černé. */
+/** Night sky. While reading it is dimmed almost to black. */
 @Composable
 fun NightSky(dim: Boolean = false, stars: Boolean = true, content: @Composable BoxScope.() -> Unit) {
     val sky = if (dim) listOf(Color(0xFF0D0E22), Color(0xFF070814), Color(0xFF030309))
@@ -96,7 +96,7 @@ fun NightSky(dim: Boolean = false, stars: Boolean = true, content: @Composable B
         List(45) { Triple(Offset(r.nextFloat(), r.nextFloat() * 0.32f), 0.5f + r.nextFloat(), r.nextFloat()) }
     }
     Box(Modifier.fillMaxSize().background(Brush.verticalGradient(sky))) {
-        // Jen v horní části oblohy, aby hvězdy nerušily text.
+        // Only in the upper part of the sky, so the stars do not disturb the text.
         if (stars) Canvas(Modifier.fillMaxSize()) {
             points.forEach { (pos, radius, light) ->
                 drawCircle(

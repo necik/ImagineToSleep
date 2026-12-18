@@ -50,7 +50,7 @@ import cz.jirnec.imaginetosleep.data.MIN_INTERVAL
 import cz.jirnec.imaginetosleep.sleep.SessionState
 import kotlin.math.roundToInt
 
-/** Záměrně tlumená a bez čteného slova, aby nebyl důvod se na displej dívat. */
+/** Deliberately dim and without the spoken word, so there is no reason to look at the screen. */
 @Composable
 fun PlayingScreen(
     state: SessionState,
@@ -72,7 +72,7 @@ fun PlayingScreen(
                 onCancel,
                 Modifier.weight(1f).height(60.dp),
                 contentPadding = ButtonDefaults.TextButtonContentPadding,
-            ) { IconLabel(Icons.Rounded.Close, R.string.cancel) }
+            ) { IconLabel(Icons.Rounded.Close, R.string.stop) }
             FilledTonalButton(
                 onPause,
                 Modifier.weight(1f).height(60.dp),

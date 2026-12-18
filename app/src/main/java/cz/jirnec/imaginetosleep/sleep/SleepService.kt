@@ -51,7 +51,7 @@ data class SessionState(
 
 enum class SleepError { NO_VOICE }
 
-/** Průběžně ukládá jeden běh do statistiky, aby záznam přežil i násilné ukončení aplikace. */
+/** Saves one session to the statistics as it goes, so the record survives even if the app is killed. */
 private class Recorder(private val dao: StatsDao) {
     private val startedAt = System.currentTimeMillis()
     private val lock = Mutex()
@@ -66,12 +66,12 @@ private class Recorder(private val dao: StatsDao) {
     }
 
     private companion object {
-        /** Žije s procesem: poslední zápis nesmí zrušit konec služby. */
+        /** Lives with the process: the end of the service must not cancel the last write. */
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     }
 }
 
-/** Služba na popředí: čte slova i při zhasnutém displeji. */
+/** Foreground service: reads words even with the screen off. */
 class SleepService : Service() {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -176,7 +176,7 @@ class SleepService : Service() {
 
     private suspend fun run() {
         var last = SystemClock.elapsedRealtime()
-        // První slovo zazní krátce po spuštění, ne až za celý interval.
+        // The first word comes shortly after the start, not after a whole interval.
         var sinceWord = settings.intervalSec * 1000L - FIRST_WORD_DELAY_MS
         while (true) {
             delay(TICK_MS)
@@ -185,7 +185,7 @@ class SleepService : Service() {
             last = now
             val old = _state.value ?: return
             if (old.paused) continue
-            if (audio.mode != AudioManager.MODE_NORMAL) { // zvoní nebo probíhá hovor
+            if (audio.mode != AudioManager.MODE_NORMAL) { // ringing or in a call
                 setPaused(true)
                 continue
             }
@@ -199,7 +199,7 @@ class SleepService : Service() {
             val fade = if (settings.fadeOut) fadeProgress(s.remainingMs, s.totalMs) else 1f
             noise?.setVolume(settings.backgroundVolume * fade)
             if (sinceWord >= s.intervalSec * 1000L && s.remainingMs > LAST_WORD_MARGIN_MS) {
-                sinceWord %= s.intervalSec * 1000L // zbytek se přenáší, aby se interval neprodlužoval
+                sinceWord %= s.intervalSec * 1000L // carry the remainder so the interval does not drift
                 sayNext(s)
             }
         }
@@ -214,7 +214,7 @@ class SleepService : Service() {
             _state.value = spoken
             recorder?.save(spoken, false)
         } else {
-            // Engine mohl být systémem ukončen; další slovo už přečte nový.
+            // The system may have killed the engine; a new one reads the next word.
             audio.abandonAudioFocusRequest(focus)
             openSpeaker { }
         }
@@ -271,7 +271,7 @@ class SleepService : Service() {
         super.onDestroy()
     }
 
-    // --- notifikace ---
+    // --- notification ---
 
     private fun goForeground() = runCatching {
         val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
@@ -303,7 +303,7 @@ class SleepService : Service() {
             .setUsesChronometer(!paused)
             .setChronometerCountDown(!paused)
             .addAction(0, getString(if (paused) R.string.resume else R.string.pause), action(ACTION_PAUSE))
-            .addAction(0, getString(R.string.cancel), action(ACTION_STOP))
+            .addAction(0, getString(R.string.stop), action(ACTION_STOP))
             .build()
     }
 
@@ -323,7 +323,7 @@ class SleepService : Service() {
         val state: StateFlow<SessionState?> = _state
         val error = MutableStateFlow<SleepError?>(null)
 
-        /** Běžící služba v rámci procesu, nastavuje se v onCreate/onDestroy. */
+        /** The running service within the process, set in onCreate/onDestroy. */
         var instance: SleepService? = null
             private set
 

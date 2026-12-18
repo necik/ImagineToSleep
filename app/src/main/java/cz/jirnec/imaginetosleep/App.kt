@@ -16,7 +16,7 @@ class App : Application() {
 
 val Context.app: App get() = applicationContext as App
 
-/** Kontext, jehož texty jsou v jazyce zvoleném v aplikaci, ne v jazyce telefonu. */
+/** A context whose texts are in the language chosen in the app, not the phone language. */
 fun Context.localized(lang: String): Context {
     val config = Configuration(resources.configuration)
     config.setLocale(Locale.forLanguageTag(lang))

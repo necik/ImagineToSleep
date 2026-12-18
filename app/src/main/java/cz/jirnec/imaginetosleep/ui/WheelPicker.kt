@@ -43,7 +43,7 @@ import kotlin.math.roundToInt
 
 private const val LOOPS = 1000
 
-/** Číselník, který se nekonečně roluje nahoru a dolů. */
+/** A number wheel that scrolls endlessly up and down. */
 @Composable
 fun WheelPicker(
     value: Int,
@@ -53,7 +53,7 @@ fun WheelPicker(
     modifier: Modifier = Modifier,
     rowHeight: Dp = 64.dp,
 ) {
-    // První viditelný řádek je o jeden nad vybraným.
+    // The first visible row is one above the selected one.
     val state = rememberLazyListState(count * (LOOPS / 2) + value - 1)
     val selected by remember(count) {
         derivedStateOf {

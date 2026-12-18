@@ -8,9 +8,18 @@ import java.util.Locale
 
 const val MIN_INTERVAL = 5
 const val MAX_INTERVAL = 25
-val LANGUAGES = listOf("cs", "en")
+/** Languages of the app and the words: code, the language's own name and the voice locale tried first. */
+val LANGUAGES = listOf("cs", "de", "en", "es", "fr", "pl")
+val LANGUAGE_NAMES = mapOf(
+    "cs" to "Čeština", "de" to "Deutsch", "en" to "English",
+    "es" to "Español", "fr" to "Français", "pl" to "Polski",
+)
+val VOICE_LOCALES = mapOf(
+    "cs" to "cs-CZ", "de" to "de-DE", "en" to "en-US",
+    "es" to "es-ES", "fr" to "fr-FR", "pl" to "pl-PL",
+)
 
-/** Nový název: hodnoty z první verze měly jinou (lineární) stupnici. */
+/** New key: values from the first version used a different (linear) scale. */
 private const val BG_VOLUME = "bg_level"
 
 enum class BackgroundSound { NONE, WHITE, BROWN, RAIN }
@@ -19,7 +28,7 @@ data class Settings(
     val language: String,
     val durationMin: Int = 20,
     val intervalSec: Int = 8,
-    /** Název hlasu TTS pro každý jazyk; chybějící = výchozí. */
+    /** TTS voice name per language; missing = default. */
     val voices: Map<String, String> = emptyMap(),
     val rate: Float = 0.9f,
     val pitch: Float = 1f,
@@ -36,7 +45,7 @@ data class Settings(
     val excludedWords get() = excluded[language].orEmpty()
 }
 
-/** Nastavení. SharedPreferences, protože jazyk je potřeba znát synchronně už při startu aktivity. */
+/** Settings. SharedPreferences, because the language must be known synchronously when the activity starts. */
 class Prefs(context: Context) {
     private val sp: SharedPreferences = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
     private val deckSp: SharedPreferences = context.getSharedPreferences("deck", Context.MODE_PRIVATE)
@@ -71,7 +80,7 @@ class Prefs(context: Context) {
         val s = change(old)
         _settings.value = s
         sp.edit().apply {
-            // Jazyk se uloží až po výslovné volbě, do té doby sleduje jazyk telefonu.
+            // The language is stored only after an explicit choice; until then it follows the phone language.
             if (s.language != old.language) putString("language", s.language)
             putInt("duration", s.durationMin)
             putInt("interval", s.intervalSec)

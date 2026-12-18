@@ -48,7 +48,11 @@ fun StatsScreen(
     val res = LocalContext.current.resources
     var confirm by rememberSaveable { mutableStateOf(false) }
     val locale = Locale.forLanguageTag(language)
-    val date = DateTimeFormatter.ofPattern(if (language == "cs") "EEEE d. M. yyyy" else "EEEE, MMM d, yyyy", locale)
+    val date = when (language) {
+        "cs" -> DateTimeFormatter.ofPattern("EEEE d. M. yyyy", locale)
+        "en" -> DateTimeFormatter.ofPattern("EEEE, MMM d, yyyy", locale)
+        else -> DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale)
+    }
     val time = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale)
 
     SubScreen(stringResource(R.string.stats), onBack, actions = {
@@ -97,7 +101,7 @@ fun StatsScreen(
             }
         }
     }
-    // Texty se berou tady: okno dialogu má vlastní kontext, který nemusí mít jazyk aplikace.
+    // Texts are read here: the dialog window has its own context, which may not have the app language.
     val question = stringResource(R.string.clear_confirm)
     val yes = stringResource(R.string.clear_all)
     val no = stringResource(R.string.cancel)

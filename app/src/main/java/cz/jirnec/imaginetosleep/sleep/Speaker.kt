@@ -9,11 +9,12 @@ import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.speech.tts.Voice
 import cz.jirnec.imaginetosleep.data.Settings
+import cz.jirnec.imaginetosleep.data.VOICE_LOCALES
 import java.util.Locale
 
 /**
- * Obal nad systémovým TTS. Síť používá jen tehdy, když si uživatel zvolí online hlas;
- * stahuje ho TTS engine, aplikace sama oprávnění k internetu nepotřebuje.
+ * Wrapper around the system TTS. The network is used only when the user picks an online voice;
+ * the TTS engine handles that, the app itself needs no internet permission.
  */
 class Speaker(
     context: Context,
@@ -24,12 +25,12 @@ class Speaker(
     private var ready = false
     private var closed = false
 
-    /** Naposledy zadané slovo, dokud čte online hlas; při výpadku sítě ho přečte offline hlas. */
+    /** The last word given while an online voice is reading; if the network fails, an offline voice reads it. */
     private var pendingOnline: Pair<String, Float>? = null
     private var online = false
     private var settings: Settings? = null
 
-    // Callback může přijít ještě během konstruktoru, proto vždy až přes frontu.
+    // The callback may arrive while the constructor is still running, so it always goes through the queue.
     private val tts: TextToSpeech = TextToSpeech(context.applicationContext) { status ->
         main.post {
             if (!closed) {
@@ -60,26 +61,26 @@ class Speaker(
     private fun failed() {
         val (word, volume) = pendingOnline ?: return onDone()
         pendingOnline = null
-        // Až do příštího nastavení už zůstává offline, aby se nečekalo na síť u každého slova.
+        // Stays offline until the next configure, so it does not wait for the network on every word.
         if (closed || !configure(settings!!.copy(voices = emptyMap())) || !speak(word, volume)) onDone()
     }
 
-    /** Offline hlasy jsou první. */
+    /** Offline voices come first. */
     fun voices(lang: String): List<Voice> {
         if (!ready) return emptyList()
         val all = runCatching { tts.voices }.getOrNull().orEmpty().filter {
             it.locale.isLanguage(lang) && (it.isNetworkConnectionRequired ||
                 TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED !in it.features.orEmpty())
         }
-        // „xx-language“ je u Googlu jen jiný název výchozího hlasu.
+        // At Google, "xx-language" is just another name for the default voice.
         val distinct = all.filterNot { it.name.endsWith("-language") }
         return distinct.ifEmpty { all }.sortedWith(compareBy({ it.isNetworkConnectionRequired }, { it.name }))
     }
 
-    /** @return false, když pro jazyk není žádný použitelný hlas */
+    /** @return false if there is no usable voice for the language */
     fun configure(s: Settings): Boolean {
         if (!ready) return false
-        val locale = Locale.forLanguageTag(if (s.language == "cs") "cs-CZ" else "en-US")
+        val locale = Locale.forLanguageTag(VOICE_LOCALES[s.language] ?: "en-US")
         settings = s
         val all = voices(s.language)
         val offline = all.filterNot { it.isNetworkConnectionRequired }
@@ -117,7 +118,7 @@ class Speaker(
         tts.shutdown()
     }
 
-    /** Enginy hlásí jazyk dvoupísmenně („cs“) i třípísmenně („ces“). */
+    /** Engines report the language with two letters ("cs") or three ("ces"). */
     private fun Locale.isLanguage(lang: String) =
         language == lang || runCatching { isO3Language }.getOrNull() == Locale.forLanguageTag(lang).isO3Language
 }

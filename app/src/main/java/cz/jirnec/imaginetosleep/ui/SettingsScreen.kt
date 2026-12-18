@@ -22,26 +22,24 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import cz.jirnec.imaginetosleep.R
 import cz.jirnec.imaginetosleep.data.BackgroundSound
+import cz.jirnec.imaginetosleep.data.LANGUAGES
+import cz.jirnec.imaginetosleep.data.LANGUAGE_NAMES
 import cz.jirnec.imaginetosleep.data.Settings
 import kotlin.math.roundToInt
 
-/** Hlas k výběru; země se ukazuje jen tam, kde jich je víc. */
+/** A voice to choose; the country is shown only where there are several. */
 data class VoiceOption(val id: String, val country: String, val online: Boolean)
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -64,14 +62,9 @@ fun SettingsScreen(
     item { SectionTitle(stringResource(R.string.language)) }
     item {
         GlassCard {
-            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                listOf("cs" to "Čeština", "en" to "English").forEachIndexed { i, (code, name) ->
-                    SegmentedButton(
-                        selected = s.language == code,
-                        onClick = { onChange { it.copy(language = code) } },
-                        shape = SegmentedButtonDefaults.itemShape(i, 2),
-                        colors = SegmentedButtonDefaults.colors(inactiveContainerColor = Color.Transparent),
-                    ) { Text(name) }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                LANGUAGES.forEach { code ->
+                    Choice(LANGUAGE_NAMES.getValue(code), s.language == code) { onChange { it.copy(language = code) } }
                 }
             }
             Hint(stringResource(R.string.language_hint))

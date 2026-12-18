@@ -1,5 +1,6 @@
 package cz.jirnec.imaginetosleep
 
+import cz.jirnec.imaginetosleep.data.LANGUAGES
 import cz.jirnec.imaginetosleep.data.WordDeck
 import cz.jirnec.imaginetosleep.sleep.NOISE_RATE
 import cz.jirnec.imaginetosleep.sleep.fadeProgress
@@ -77,11 +78,15 @@ class LogicTest {
     }
 
     @Test fun wordLists() {
-        listOf("cs", "en").forEach { lang ->
+        LANGUAGES.forEach { lang ->
             val list = File("src/main/assets/words_$lang.txt").readLines().filter { it.isNotBlank() }
-            assertTrue(list.size > 2000)
-            assertEquals(list.size, list.toSet().size)
-            assertTrue(list.all { it.matches(Regex("\\p{Ll}+")) })
+            assertTrue(lang, list.size > 2000)
+            assertEquals(lang, list.size, list.toSet().size)
+            // German nouns start with a capital letter, the other languages use lowercase only.
+            // A hyphen is allowed inside a word (U-Bahn, arc-en-ciel).
+            val (first, inner) = if (lang == "de") "\\p{Lu}" to "\\p{L}" else "\\p{Ll}" to "\\p{Ll}"
+            val word = Regex("$first([$inner-]*\\p{Ll})?")
+            list.filterNot { it.matches(word) }.let { assertTrue("$lang: $it", it.isEmpty()) }
         }
     }
 

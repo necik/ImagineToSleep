@@ -32,7 +32,7 @@ import cz.jirnec.imaginetosleep.R
 import java.text.Collator
 import java.util.Locale
 
-/** Vlastní slova (s přidáváním), nebo vyřazená slova (onAdd == null). */
+/** Own words (with adding), or removed words (onAdd == null). */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun WordListScreen(

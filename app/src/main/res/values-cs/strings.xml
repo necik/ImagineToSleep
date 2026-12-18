@@ -1,5 +1,5 @@
 <resources>
-    <string name="tagline">Představte si každé slovo.\nNechte plynout myšlenky.</string>
+    <string name="tagline">Představte si každé slovo.\nNetvořte z nich příběh.</string>
     <string name="hours">hodiny</string>
     <string name="minutes">minuty</string>
     <string name="fall_asleep">Usnout</string>
@@ -8,6 +8,7 @@
     <string name="about">O aplikaci</string>
     <string name="back">Zpět</string>
     <string name="cancel">Zrušit</string>
+    <string name="stop">Ukončit</string>
     <string name="pause">Pozastavit</string>
     <string name="resume">Pokračovat</string>
     <string name="remaining">zbývá</string>
@@ -66,6 +67,8 @@
     <string name="author">Autor</string>
     <string name="license">Licence</string>
     <string name="source_code">Zdrojový kód</string>
+    <string name="technique">Technika</string>
+    <string name="technique_text">Aplikace využívá techniku cognitive shuffle (serial diverse imagining), kterou popsal kanadský kognitivní vědec Luc Beaudoin. Představování nesouvisejících obrazů napodobuje roztříštěné myšlenky, které přirozeně předcházejí spánku, a odvádí pozornost od starostí.</string>
     <string name="how_to">Jak na to</string>
     <string name="how_to_1">Lehněte si, zavřete oči a telefon odložte. Displej může zhasnout.</string>
     <string name="how_to_2">Když uslyšíte slovo, představte si ho. Kočka: jakou má barvu a co zrovna dělá?</string>

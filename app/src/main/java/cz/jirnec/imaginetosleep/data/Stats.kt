@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.Flow
 data class SleepRecord(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val startedAt: Long,
-    /** Skutečná doba přehrávání bez pauz. */
+    /** Actual playing time, without pauses. */
     val playedMs: Long,
     val words: Int,
     val completed: Boolean,

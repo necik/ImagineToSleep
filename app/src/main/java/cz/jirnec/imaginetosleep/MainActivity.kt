@@ -51,7 +51,7 @@ private enum class Screen { INTRO, HOME, PLAYING, SETTINGS, STATS, ABOUT, CUSTOM
 
 class MainActivity : ComponentActivity() {
 
-    /** TTS pro ukázky a seznam hlasů; žije jen, když je aktivita vidět. */
+    /** TTS for previews and the voice list; alive only while the activity is visible. */
     private var speaker: Speaker? = null
     private var preview by mutableStateOf<NoisePlayer?>(null)
     private var previewEnd: Job? = null
@@ -59,7 +59,7 @@ class MainActivity : ComponentActivity() {
     private var noVoice by mutableStateOf(false)
     private lateinit var shownLanguage: String
 
-    // Čtení se spustí bez ohledu na odpověď, notifikace je jen pohodlí navíc.
+    // Reading starts whatever the answer; the notification is only an extra convenience.
     private val askNotifications =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { SleepService.start(this) }
 
@@ -76,7 +76,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        // Při návratu z nastavení systému mohly přibýt hlasy, proto se engine otevírá znovu.
+        // Voices may have been added in the system settings, so the engine is opened again.
         speaker = Speaker(this) { ready ->
             val s = app.prefs.current
             voices = speaker?.voices(s.language).orEmpty().map { VoiceOption(it.name, it.locale.country, it.isNetworkConnectionRequired) }
@@ -89,7 +89,7 @@ class MainActivity : ComponentActivity() {
         stopPreview()
         speaker?.close()
         speaker = null
-        SleepWidget.refresh(this) // doba nebo jazyk se mohly změnit
+        SleepWidget.refresh(this) // the duration or language may have changed
         super.onStop()
     }
 
@@ -105,7 +105,7 @@ class MainActivity : ComponentActivity() {
         speaker?.run { if (configure(s)) speak(word, s.volume) }
     }
 
-    /** Krátká ukázka zvuku na pozadí; každá další změna ji prodlouží. */
+    /** A short preview of the background sound; every further change extends it. */
     private fun sampleBackground() {
         val s = app.prefs.current
         if (preview?.kind != s.background) stopPreview()
@@ -152,7 +152,7 @@ class MainActivity : ComponentActivity() {
             screen = if (screen == Screen.CUSTOM || screen == Screen.EXCLUDED) Screen.SETTINGS else Screen.HOME
         }
 
-        // Poslední stav zůstává, aby obrazovka čtení při závěrečném prolnutí nezmizela.
+        // The last state is kept so the playing screen does not vanish during the closing crossfade.
         val lastSession = remember { mutableStateOf(session) }
         session?.let { lastSession.value = it }
 

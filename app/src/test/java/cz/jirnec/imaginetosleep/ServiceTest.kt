@@ -39,7 +39,7 @@ class ServiceTest {
 
     private fun pass(seconds: Long) = repeat(seconds.toInt() * 5) { looper.idleFor(Duration.ofMillis(200)) }
 
-    /** Nechá doběhnout zápisy do databáze, které se střídají mezi vlákny. */
+    /** Lets the database writes, which hop between threads, finish. */
     private fun settle() = repeat(60) { Thread.sleep(20); looper.idle() }
 
     private fun records() = runBlocking { app.stats.all().first() }
@@ -52,14 +52,14 @@ class ServiceTest {
         assertEquals(1, SleepService.state.value!!.words)
         assertTrue(SleepService.state.value!!.lastWord in app.words.active(app.prefs.current.language))
 
-        // Pauza zastaví čas i slova.
+        // Pause stops both the time and the words.
         service.setPaused(true)
         val frozen = SleepService.state.value!!
         pass(30)
         assertEquals(frozen, SleepService.state.value)
         service.setPaused(false)
 
-        // Změna intervalu platí hned a do nastavení se nepíše.
+        // An interval change applies at once and is not written to the settings.
         service.setInterval(5)
         pass(25)
         assertTrue("${SleepService.state.value}", SleepService.state.value!!.words in 5..6)

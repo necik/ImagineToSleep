@@ -1,1 +1,1 @@
-# Zatím žádná vlastní pravidla.
+# No custom rules yet.

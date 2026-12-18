@@ -1,3 +1,5 @@
+# Builds candidate word lists for Czech and English from frequency lists, Wiktionary and WordNet.
+# Usage: python tools/candidates.py <data folder> <output cand.json>
 import json,sys,re,collections
 D=sys.argv[1]; O=sys.argv[2]
 LEX="Tops act animal artifact attribute body cognition communication event feeling food group location motive object person phenomenon plant possession process quantity relation shape state substance time".split()
@@ -57,4 +59,3 @@ c=sorted(cs.values(),reverse=True)
 json.dump({'en':en,'cs':c},open(O,'w',encoding='utf8'),ensure_ascii=False)
 for n,x in(('en',en),('cs',c)): print(n,len(x),collections.Counter(i[2] for i in x))
 
-print("CS persons / ?")

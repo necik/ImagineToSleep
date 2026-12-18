@@ -19,16 +19,16 @@ import kotlin.random.Random
 
 const val NOISE_RATE = 44_100
 
-/** Efektivní hodnota, na kterou se srovná každý zvuk, aby byly všechny stejně hlasité. */
+/** RMS level every sound is normalised to, so they are all equally loud. */
 private const val TARGET_RMS = 0.12f
 
-/** Zvuk v paměti; vzorky kanálů se střídají. */
+/** Sound in memory; channel samples are interleaved. */
 class Pcm(val samples: ShortArray, val channels: Int, val rate: Int)
 
-/** Posuvník → zesílení. Ucho vnímá hlasitost logaritmicky, lineární stupnice by byla skoro celá „nahlas“. */
+/** Slider → gain. The ear perceives loudness logarithmically; a linear scale would be "loud" almost all the way. */
 fun loudness(level: Float): Float = level.coerceIn(0f, 1f).pow(2.5f)
 
-/** Sekundový přesah na konci se prolne do začátku a hlasitost se srovná. */
+/** The last second is crossfaded into the start and the level is normalised. */
 fun loopable(raw: FloatArray, channels: Int, rate: Int): Pcm {
     val overlap = rate
     val frames = raw.size / channels - overlap
@@ -55,7 +55,7 @@ fun generateNoise(brown: Boolean, seconds: Int = 20, random: Random = Random.Def
     return loopable(raw, 1, NOISE_RATE)
 }
 
-/** Rozbalí nahrávku z res/raw do paměti, aby ji šlo opakovat bez mezery. */
+/** Decodes the recording from res/raw into memory so it can loop without a gap. */
 private fun decode(context: Context, resource: Int): Pcm {
     val extractor = MediaExtractor()
     context.resources.openRawResourceFd(resource).use {
@@ -108,7 +108,7 @@ class NoisePlayer(context: Context, val kind: BackgroundSound) {
     @Volatile private var target = 0f
 
     private val worker = thread(name = "noise", isDaemon = true) {
-        // Zvuk na pozadí je jen doplněk; když selže, čtení slov pokračuje dál.
+        // The background sound is only an extra; if it fails, reading words goes on.
         runCatching { play() }
     }
 
@@ -139,7 +139,7 @@ class NoisePlayer(context: Context, val kind: BackgroundSound) {
             var pos = 0
             var volume = 0f
             val chunk = loop.rate / 20 * loop.channels
-            // Po zastavení ještě plynule doběhne do ticha, aby zvuk nelupl.
+            // After stopping it fades out smoothly so there is no click.
             while (running || volume > 0f) {
                 val goal = if (paused || !running) 0f else target
                 val step = maxOf(0.002f, volume * 0.15f)
@@ -158,7 +158,7 @@ class NoisePlayer(context: Context, val kind: BackgroundSound) {
         }
     }
 
-    /** @param level poloha posuvníku 0–1 */
+    /** @param level slider position 0–1 */
     fun setVolume(level: Float) { target = loudness(level) }
     fun setPaused(value: Boolean) { paused = value }
     fun stop() { running = false }
