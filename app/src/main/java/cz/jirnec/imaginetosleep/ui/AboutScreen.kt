@@ -86,7 +86,7 @@ private fun Fact(label: Int, value: String) = Column(Modifier.padding(vertical =
 private fun HowToSteps() = Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
     listOf(R.string.how_to_1, R.string.how_to_2, R.string.how_to_3).forEachIndexed { i, text ->
         Row {
-            Text("${i + 1}", Modifier.padding(end = 16.dp), color = Moon, style = MaterialTheme.typography.titleLarge)
+            Text("${i + 1}", Modifier.widthIn(min = 20.dp).padding(end = 16.dp), color = Moon, style = MaterialTheme.typography.titleLarge)
             Text(stringResource(text), lineHeight = 24.sp)
         }
     }

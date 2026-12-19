@@ -49,7 +49,7 @@ fun StatsScreen(
     var confirm by rememberSaveable { mutableStateOf(false) }
     val locale = Locale.forLanguageTag(language)
     val date = when (language) {
-        "cs" -> DateTimeFormatter.ofPattern("EEEE d. M. yyyy", locale)
+        "cs", "sk" -> DateTimeFormatter.ofPattern("EEEE d. M. yyyy", locale)
         "en" -> DateTimeFormatter.ofPattern("EEEE, MMM d, yyyy", locale)
         else -> DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale)
     }

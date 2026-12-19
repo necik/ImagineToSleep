@@ -10,12 +10,15 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.RecordVoiceOver
 import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
@@ -48,6 +51,7 @@ fun SettingsScreen(
     s: Settings,
     voices: List<VoiceOption>,
     noVoice: Boolean,
+    engine: String?,
     onChange: ((Settings) -> Settings) -> Unit,
     onSample: () -> Unit,
     backgroundPlaying: Boolean,
@@ -58,7 +62,8 @@ fun SettingsScreen(
     onCustomWords: () -> Unit,
     onExcludedWords: () -> Unit,
     onBack: () -> Unit,
-) = SubScreen(stringResource(R.string.settings), onBack) {
+    listState: LazyListState = rememberLazyListState(),
+) = SubScreen(stringResource(R.string.settings), onBack, listState = listState) {
     item { SectionTitle(stringResource(R.string.language)) }
     item {
         GlassCard {
@@ -91,14 +96,25 @@ fun SettingsScreen(
     item { SectionTitle(stringResource(R.string.voice)) }
     item {
         GlassCard {
+            if (engine != null) {
+                Text(stringResource(R.string.voice_engine), color = Muted, style = MaterialTheme.typography.labelMedium)
+                Text(engine)
+            }
+            Hint(stringResource(R.string.voice_engine_hint))
+            FilledTonalButton(onTtsSettings, Modifier.padding(top = 8.dp, bottom = 12.dp)) {
+                Icon(Icons.Rounded.RecordVoiceOver, null, Modifier.padding(end = 8.dp))
+                Text(stringResource(R.string.tts_settings))
+            }
             if (noVoice) {
                 Text(stringResource(R.string.no_voice), color = Moon)
                 TextButton(onInstallVoice) { Text(stringResource(R.string.install_voice)) }
             }
             if (voices.size > 1) {
-                val showCountry = voices.distinctBy { it.country }.size > 1
+                val showCountry = voices.map { it.country }.filter { it.isNotBlank() }.distinct().size > 1
                 val selected = voices.find { it.id == s.voice }
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                // Start scrolled to the chosen voice so it is visible (item 0 is the default voice).
+                val row = rememberLazyListState(initialFirstVisibleItemIndex = voices.indexOf(selected).coerceAtLeast(0))
+                LazyRow(state = row, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     item {
                         Choice(stringResource(R.string.voice_default_offline), selected == null) {
                             onChange { it.copy(voices = it.voices - it.language) }
@@ -108,7 +124,7 @@ fun SettingsScreen(
                     itemsIndexed(voices) { i, v ->
                         val name = stringResource(R.string.voice_n, i + 1)
                         val kind = stringResource(if (v.online) R.string.voice_online else R.string.voice_offline)
-                        val label = listOfNotNull(name, v.country.takeIf { showCountry }, kind).joinToString(" · ")
+                        val label = listOfNotNull(name, v.country.takeIf { showCountry && it.isNotBlank() }, kind).joinToString(" · ")
                         Choice(label, v == selected) {
                             onChange { it.copy(voices = it.voices + (it.language to v.id)) }
                             onSample()
@@ -121,12 +137,9 @@ fun SettingsScreen(
             PercentSlider(R.string.rate, s.rate, 0.5f..1.5f, onSample) { v -> onChange { it.copy(rate = v) } }
             PercentSlider(R.string.pitch, s.pitch, 0.5f..1.5f, onSample) { v -> onChange { it.copy(pitch = v) } }
             PercentSlider(R.string.volume, s.volume, 0.1f..1f, onSample) { v -> onChange { it.copy(volume = v) } }
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilledTonalButton(onSample) {
-                    Icon(Icons.AutoMirrored.Rounded.VolumeUp, null, Modifier.padding(end = 8.dp))
-                    Text(stringResource(R.string.sample))
-                }
-                TextButton(onTtsSettings) { Text(stringResource(R.string.tts_settings)) }
+            FilledTonalButton(onSample) {
+                Icon(Icons.AutoMirrored.Rounded.VolumeUp, null, Modifier.padding(end = 8.dp))
+                Text(stringResource(R.string.sample))
             }
         }
     }

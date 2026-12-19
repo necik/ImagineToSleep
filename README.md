@@ -8,14 +8,14 @@ An Android app that helps you fall asleep. It speaks random words at regular int
 ## Features
 
 - adjustable session length and an interval of 5–25 seconds per word
-- more than 2,300 easy to picture words in each of six languages (Czech, English, French, German, Polish and Spanish): things, animals, places, people and activities; a word repeats only after all the others have been spoken
+- more than 2,300 easy to picture words in each of eleven languages (Czech, Dutch, English, French, German, Italian, Polish, Portuguese, Slovak, Spanish and Ukrainian): things, animals, places, people and activities; a word repeats only after all the others have been spoken
 - words are read by the phone's voice even with the screen off; choice of voice (offline or online), speed, pitch and volume
 - gradually quieter towards the end
 - background sound: rain, brown noise or white noise
 - your own words, and exclusion of words you don't want to hear
 - sleep statistics
 - a home screen widget to start with one tap
-- user interface in the same six languages
+- user interface in the same eleven languages
 
 ## Privacy
 
@@ -24,6 +24,20 @@ The app has no internet permission and no ads. Online voices are provided by the
 ## Requirements
 
 Android 8.0 or newer and a text-to-speech voice installed for the chosen language.
+
+## Getting other voices
+
+The app does not have voices of its own. The words are read by a separate *speech app* on your phone (Android calls it the text-to-speech engine). Most phones come with Google's speech app, Samsung phones also with Samsung's. Each speech app has its own voices, so installing another one is the way to get a different voice, for example a male one. Google and Samsung offer only one Czech voice, a female one.
+
+How to switch to another speech app:
+
+1. Install a speech app from Google Play. For Czech, [RHVoice](https://play.google.com/store/apps/details?id=com.github.olga_yakovleva.rhvoice.android) is free and has a male Czech voice (Zdeněk). It works without an internet connection.
+2. Open the newly installed app and download a voice for your language there (RHVoice offers them in its list of languages).
+3. In Imagine To Sleep, go to **Settings → Voice** and tap **Phone speech settings**. If the button does not take you there, open the phone's Settings and search for "text-to-speech".
+4. Under **Preferred engine**, choose the new speech app. The exact wording differs between phones.
+5. Go back to Imagine To Sleep. In **Settings → Voice** it now shows which speech app provides the voices, and you can tap the voices to hear them.
+
+To return to the original voice, choose the original speech app (for example Google) in step 4.
 
 ## Building
 
@@ -48,7 +62,7 @@ Sources:
 - [Wiktionary](https://en.wiktionary.org) via [kaikki.org](https://kaikki.org/dictionary/), CC BY-SA
 - [WordNet 3.1](https://wordnet.princeton.edu), © Princeton University
 
-The French, German, Polish and Spanish lists were translated from the English and Czech selection with the help of AI and checked against the same frequency lists and Wiktionary.
+The Dutch, French, German, Italian, Polish, Portuguese (Brazilian), Slovak, Spanish and Ukrainian lists were translated from the English and Czech selection with the help of AI and checked against the same frequency lists and Wiktionary.
 
 ## Sound and font
 

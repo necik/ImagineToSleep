@@ -1,5 +1,5 @@
 <resources>
-    <string name="tagline">Představte si každé slovo.\nNetvořte z nich příběh.</string>
+    <string name="tagline">Každé slovo si představte.\nNetvořte z nich příběh.</string>
     <string name="hours">hodiny</string>
     <string name="minutes">minuty</string>
     <string name="fall_asleep">Usnout</string>
@@ -21,11 +21,13 @@
     <string name="undo">Vrátit</string>
     <string name="no_voice">V telefonu chybí hlas pro tento jazyk, který funguje bez internetu.</string>
     <string name="install_voice">Nainstalovat hlas</string>
-    <string name="tts_settings">Nastavení řeči v systému</string>
+    <string name="tts_settings">Nastavení řeči v telefonu</string>
     <string name="language">Jazyk</string>
     <string name="language_hint">Jazyk aplikace i čtených slov</string>
     <string name="voice">Hlas</string>
     <string name="voice_n">Hlas %d</string>
+    <string name="voice_engine">Hlasy dodává</string>
+    <string name="voice_engine_hint">Hlasy čte samostatná aplikace v telefonu. Chcete-li jiné hlasy, nainstalujte si z Obchodu Play další aplikaci s hlasy a v nastavení řeči v telefonu ji vyberte jako preferovanou.</string>
     <string name="voice_hint">Klepnutím na hlas si ho přehrajete. Android neuvádí, zda je hlas mužský nebo ženský. Online hlasy potřebují internet a posílají slova poskytovateli řeči. Bez připojení se použije offline hlas.</string>
     <string name="voice_online">online</string>
     <string name="voice_offline">offline</string>
@@ -66,11 +68,11 @@
     <string name="version">Verze %s</string>
     <string name="author">Autor</string>
     <string name="license">Licence</string>
-    <string name="source_code">Zdrojový kód</string>
+    <string name="source_code">Stránka aplikace</string>
     <string name="technique">Technika</string>
     <string name="technique_text">Aplikace využívá techniku cognitive shuffle (serial diverse imagining), kterou popsal kanadský kognitivní vědec Luc Beaudoin. Představování nesouvisejících obrazů napodobuje roztříštěné myšlenky, které přirozeně předcházejí spánku, a odvádí pozornost od starostí.</string>
     <string name="how_to">Jak na to</string>
-    <string name="how_to_1">Lehněte si, zavřete oči a telefon odložte. Displej může zhasnout.</string>
+    <string name="how_to_1">Lehněte si, zavřete oči a telefon odložte. Displej můžete nechat zhasnout.</string>
     <string name="how_to_2">Když uslyšíte slovo, představte si ho. Kočka: jakou má barvu a co zrovna dělá?</string>
     <string name="how_to_3">Nespojujte slova do příběhu. Jakmile přijde další, nechte předchozí obraz odplynout.</string>
     <string name="got_it">Rozumím</string>

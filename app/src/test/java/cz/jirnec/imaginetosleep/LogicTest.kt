@@ -83,9 +83,10 @@ class LogicTest {
             assertTrue(lang, list.size > 2000)
             assertEquals(lang, list.size, list.toSet().size)
             // German nouns start with a capital letter, the other languages use lowercase only.
-            // A hyphen is allowed inside a word (U-Bahn, arc-en-ciel).
+            // A hyphen is allowed inside a word (U-Bahn, arc-en-ciel), in Ukrainian also an apostrophe (м'ясо).
             val (first, inner) = if (lang == "de") "\\p{Lu}" to "\\p{L}" else "\\p{Ll}" to "\\p{Ll}"
-            val word = Regex("$first([$inner-]*\\p{Ll})?")
+            val extra = if (lang == "uk") "'" else ""
+            val word = Regex("$first([$inner$extra-]*\\p{Ll})?")
             list.filterNot { it.matches(word) }.let { assertTrue("$lang: $it", it.isEmpty()) }
         }
     }

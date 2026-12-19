@@ -9,14 +9,18 @@ import java.util.Locale
 const val MIN_INTERVAL = 5
 const val MAX_INTERVAL = 25
 /** Languages of the app and the words: code, the language's own name and the voice locale tried first. */
-val LANGUAGES = listOf("cs", "de", "en", "es", "fr", "pl")
+val LANGUAGES = listOf("cs", "de", "en", "es", "fr", "it", "nl", "pl", "pt", "sk", "uk")
 val LANGUAGE_NAMES = mapOf(
     "cs" to "Čeština", "de" to "Deutsch", "en" to "English",
-    "es" to "Español", "fr" to "Français", "pl" to "Polski",
+    "es" to "Español", "fr" to "Français", "it" to "Italiano",
+    "nl" to "Nederlands", "pl" to "Polski", "pt" to "Português",
+    "sk" to "Slovenčina", "uk" to "Українська",
 )
 val VOICE_LOCALES = mapOf(
     "cs" to "cs-CZ", "de" to "de-DE", "en" to "en-US",
-    "es" to "es-ES", "fr" to "fr-FR", "pl" to "pl-PL",
+    "es" to "es-ES", "fr" to "fr-FR", "it" to "it-IT",
+    "nl" to "nl-NL", "pl" to "pl-PL", "pt" to "pt-BR",
+    "sk" to "sk-SK", "uk" to "uk-UA",
 )
 
 /** New key: values from the first version used a different (linear) scale. */

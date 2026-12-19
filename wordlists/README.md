@@ -10,7 +10,7 @@ How the word lists are made and how to add a new language.
 ## Rules for words
 
 - Easy to picture, familiar, calm and neutral: things, animals, plants, food, places, people (family, jobs, fairy-tale characters) and activities expressed as nouns (swimming, picnic).
-- One word, singular, no articles. Lowercase, except German nouns, which are capitalised. A hyphen is allowed only where it is the normal spelling (arc-en-ciel, U-Bahn).
+- One word, singular, no articles. Lowercase, except German nouns, which are capitalised. A hyphen is allowed only where it is the normal spelling (arc-en-ciel, U-Bahn). Ukrainian words keep their apostrophe as the ASCII ' (м'ясо).
 - Nothing violent, vulgar, sexual, sad, frightening, medical-scary or political. No weapons except fairy-tale sword, shield and armour; no death or illness.
 - A word with two meanings appears only once.
 - At least 2,000 words (the test checks this); aim for 2,300 or more.
@@ -33,10 +33,20 @@ Czech and English were built differently, from candidate lists (`tools/candidate
 
 1. **Selection.** Translate the concepts of `en_selection.txt` (with `cs_selection.txt` for extra ideas) into the new language with the help of AI, keep the same sections with headers in the new language, follow the rules above and add typical local items (foods, places, customs, fairy tales). Save as `wordlists/<lang>_selection.txt`. Read the result, and remove anything that breaks the rules.
 2. **Check.** `python tools/verify.py $D <lang> wordlists/<lang>_selection.txt app/src/main/assets/words_<lang>.txt`
-   - A word is kept if it appears in the subtitles frequency list at least once and is a Wiktionary noun, or appears at least 20 times when Wiktionary does not have it.
-   - The script prints words found only in the frequency list, unknown words (dropped) and rare words (kept, but worth a look). Look through them; misspellings and made-up compounds usually show up there.
+   - A word is kept if it appears in the subtitles frequency list at least once and is a Wiktionary noun, or appears at least 20 times when Wiktionary does not have it. Ukrainian and Slovak have small subtitle lists, so there a Wiktionary noun is enough.
+   - The English Wiktionary has few Ukrainian and Slovak nouns. Add the nouns of that language from other Wiktionaries, which kaikki.org also extracts: `verify.py` reads every `$D/nouns_<lang>_*.txt` too.
+
+     ```
+     K=https://kaikki.org/dictionary/downloads
+     curl -sSfL $K/ru/ru-extract.jsonl.gz | gzip -dc | python tools/nouns.py $D/nouns_uk_ru.txt uk
+     curl -sSfL $K/pl/pl-extract.jsonl.gz | gzip -dc | python tools/nouns.py $D/nouns_uk_pl.txt uk
+     curl -sSfL $K/cs/cs-extract.jsonl.gz | gzip -dc | python tools/nouns.py $D/nouns_sk_cs.txt sk
+     curl -sSfL $K/pl/pl-extract.jsonl.gz | gzip -dc | python tools/nouns.py $D/nouns_sk_pl.txt sk
+     ```
+   - The script prints words found only in the frequency list, unknown words (dropped) and rare words (Wiktionary nouns missing from the subtitles, dropped). Look through them; misspellings and made-up compounds usually show up there.
 3. **Code.**
    - `data/Prefs.kt`: add the code to `LANGUAGES`, its own name to `LANGUAGE_NAMES` and the voice locale to `VOICE_LOCALES`.
+   - `ui/Theme.kt`: if the Quicksand font lacks the script (it has no Cyrillic, for example), add the language to `hasQuicksand` so the system font is used.
    - `app/src/main/res/values-<lang>/strings.xml`: translate all strings from `values/strings.xml` (except `app_name`), including the plural forms the language needs.
    - `ui/StatsScreen.kt`: a date pattern is optional; without one the system's full date format is used.
    - `LogicTest.wordLists` checks every language in `LANGUAGES`: size, duplicates and the form of the words.

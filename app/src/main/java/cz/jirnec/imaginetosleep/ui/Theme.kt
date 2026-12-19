@@ -25,6 +25,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -65,16 +66,24 @@ private val colors = darkColorScheme(
 
 /** The rounded Quicksand font (SIL OFL) for headings and the main button. */
 @OptIn(ExperimentalTextApi::class)
-val Rounded = FontFamily(
+private val Quicksand = FontFamily(
     listOf(FontWeight.Medium, FontWeight.Bold).map {
         Font(R.font.quicksand, it, variationSettings = FontVariation.Settings(FontVariation.weight(it.weight)))
     }
 )
 
-private val type = Typography().run {
+/** Quicksand has no Cyrillic, so Ukrainian uses the system font. */
+private fun hasQuicksand(language: String) = language != "uk"
+
+/** Font for headings and the main button in the current app language. */
+val Rounded: FontFamily
+    @Composable get() =
+        if (hasQuicksand(LocalConfiguration.current.locales[0].language)) Quicksand else FontFamily.Default
+
+private fun typography(font: FontFamily) = Typography().run {
     copy(
-        headlineMedium = headlineMedium.copy(fontFamily = Rounded, fontWeight = FontWeight.Medium),
-        titleLarge = titleLarge.copy(fontFamily = Rounded, fontWeight = FontWeight.Medium),
+        headlineMedium = headlineMedium.copy(fontFamily = font, fontWeight = FontWeight.Medium),
+        titleLarge = titleLarge.copy(fontFamily = font, fontWeight = FontWeight.Medium),
     )
 }
 
@@ -82,8 +91,11 @@ private val type = Typography().run {
 val Digits = TextStyle(fontWeight = FontWeight.ExtraLight, fontFeatureSettings = "tnum")
 
 @Composable
-fun SleepTheme(content: @Composable () -> Unit) = MaterialTheme(colorScheme = colors, typography = type) {
-    CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onBackground, content = content)
+fun SleepTheme(content: @Composable () -> Unit) {
+    val font = Rounded
+    MaterialTheme(colorScheme = colors, typography = remember(font) { typography(font) }) {
+        CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onBackground, content = content)
+    }
 }
 
 /** Night sky. While reading it is dimmed almost to black. */

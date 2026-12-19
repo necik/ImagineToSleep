@@ -16,11 +16,13 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -57,6 +59,8 @@ class MainActivity : ComponentActivity() {
     private var previewEnd: Job? = null
     private var voices by mutableStateOf(emptyList<VoiceOption>())
     private var noVoice by mutableStateOf(false)
+    private var engine by mutableStateOf<String?>(null)
+    private var voiceRefresh: Job? = null
     private lateinit var shownLanguage: String
 
     // Reading starts whatever the answer; the notification is only an extra convenience.
@@ -78,14 +82,29 @@ class MainActivity : ComponentActivity() {
         super.onStart()
         // Voices may have been added in the system settings, so the engine is opened again.
         speaker = Speaker(this) { ready ->
-            val s = app.prefs.current
-            voices = speaker?.voices(s.language).orEmpty().map { VoiceOption(it.name, it.locale.country, it.isNetworkConnectionRequired) }
-            noVoice = !ready || speaker?.configure(s) != true
-            if (!noVoice) SleepService.error.value = null
+            engine = speaker?.engineName()
+            if (!ready) noVoice = true
+            else voiceRefresh = lifecycleScope.launch {
+                // Setting a language makes some engines (Google) download its voices only now,
+                // so the list is read again for a while until they appear.
+                repeat(VOICE_CHECKS) {
+                    loadVoices()
+                    if (voices.any { !it.online } && !noVoice) return@launch
+                    delay(VOICE_CHECK_MS)
+                }
+            }
         }
     }
 
+    private fun loadVoices() {
+        val s = app.prefs.current
+        noVoice = speaker?.configure(s) != true
+        voices = speaker?.voices(s.language).orEmpty().map { VoiceOption(it.name, it.locale.country, it.isNetworkConnectionRequired) }
+        if (!noVoice) SleepService.error.value = null
+    }
+
     override fun onStop() {
+        voiceRefresh?.cancel()
         stopPreview()
         speaker?.close()
         speaker = null
@@ -144,6 +163,9 @@ class MainActivity : ComponentActivity() {
         val session by SleepService.state.collectAsStateWithLifecycle()
         val error by SleepService.error.collectAsStateWithLifecycle()
         var screen by rememberSaveable { mutableStateOf(Screen.HOME) }
+        // Settings keep their scroll position while the word lists are open; a new visit from home starts at the top.
+        var settingsVisit by rememberSaveable { mutableIntStateOf(0) }
+        val settingsList = rememberSaveable(settingsVisit, saver = LazyListState.Saver) { LazyListState() }
         val snackbar = remember { SnackbarHostState() }
         val scope = rememberCoroutineScope()
 
@@ -169,7 +191,7 @@ class MainActivity : ComponentActivity() {
                     noVoice = noVoice || error != null,
                     onDuration = { v -> update { it.copy(durationMin = v) } },
                     onStart = ::startSleep,
-                    onSettings = { screen = Screen.SETTINGS },
+                    onSettings = { settingsVisit++; screen = Screen.SETTINGS },
                     onStats = { screen = Screen.STATS },
                     onAbout = { screen = Screen.ABOUT },
                     onInstallVoice = ::installVoice,
@@ -198,7 +220,7 @@ class MainActivity : ComponentActivity() {
                     )
                 }
                 Screen.SETTINGS -> SettingsScreen(
-                    s, voices, noVoice,
+                    s, voices, noVoice, engine,
                     onChange = ::update,
                     onSample = ::sample,
                     backgroundPlaying = preview != null,
@@ -209,6 +231,7 @@ class MainActivity : ComponentActivity() {
                     onCustomWords = { screen = Screen.CUSTOM },
                     onExcludedWords = { screen = Screen.EXCLUDED },
                     onBack = { stopPreview(); screen = Screen.HOME },
+                    listState = settingsList,
                 )
                 Screen.STATS -> {
                     val records by remember { app.stats.all() }.collectAsStateWithLifecycle(null)
@@ -238,6 +261,8 @@ class MainActivity : ComponentActivity() {
 
     private companion object {
         const val PREVIEW_MS = 10_000L
+        const val VOICE_CHECKS = 30
+        const val VOICE_CHECK_MS = 2_000L
         const val TTS_SETTINGS = "com.android.settings.TTS_SETTINGS"
     }
 }

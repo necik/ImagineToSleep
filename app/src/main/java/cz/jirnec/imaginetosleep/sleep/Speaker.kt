@@ -65,6 +65,11 @@ class Speaker(
         if (closed || !configure(settings!!.copy(voices = emptyMap())) || !speak(word, volume)) onDone()
     }
 
+    /** Display name of the speech engine in use (the phone's preferred engine), if the system tells. */
+    fun engineName(): String? = if (!ready) null else runCatching {
+        tts.engines.find { it.name == tts.defaultEngine }?.label?.takeIf { it.isNotBlank() }
+    }.getOrNull()
+
     /** Offline voices come first. */
     fun voices(lang: String): List<Voice> {
         if (!ready) return emptyList()
