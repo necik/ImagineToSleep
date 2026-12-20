@@ -20,6 +20,8 @@
     <string name="word_removed">«%s» більше не читатиметься</string>
     <string name="undo">Повернути</string>
     <string name="no_voice">У телефоні немає офлайн-голосу для цієї мови.</string>
+    <string name="choose_online_voice">Нижче можна вибрати онлайн-голос. Він потребує інтернету й надсилає слова постачальнику мовлення.</string>
+    <string name="online_voice_in_settings">Онлайн-голос можна вибрати в Налаштування → Голос.</string>
     <string name="install_voice">Установити голос</string>
     <string name="tts_settings">Налаштування мовлення телефона</string>
     <string name="language">Мова</string>
@@ -27,7 +29,10 @@
     <string name="voice">Голос</string>
     <string name="voice_n">Голос %d</string>
     <string name="voice_engine">Голоси надає</string>
+    <string name="voice_engine_blocked">%1$s дозволяє використовувати свої голоси лише вибраним застосункам, тому читає %2$s.</string>
     <string name="voice_engine_hint">Голоси надає окремий застосунок у телефоні. Щоб мати інші голоси, установіть інший голосовий застосунок із Google Play і виберіть його як основний у налаштуваннях мовлення телефона.</string>
+    <string name="voice_tip">Порада: BookFusion Voice — безкоштовний застосунок із дуже природними голосами для багатьох мов, які працюють без інтернету. Виберіть у ньому голос Supertonic.</string>
+    <string name="voice_tip_open">Отримати BookFusion Voice</string>
     <string name="voice_hint">Торкніться голосу, щоб його почути. Android не повідомляє, чоловічий голос чи жіночий. Онлайн-голоси потребують інтернету й надсилають слова постачальнику мовлення. Без з’єднання використовується офлайн-голос.</string>
     <string name="voice_online">онлайн</string>
     <string name="voice_offline">офлайн</string>

@@ -5,6 +5,7 @@ import android.media.AudioAttributes
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.provider.Settings.Secure
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.speech.tts.Voice
@@ -21,6 +22,7 @@ class Speaker(
     private val onDone: () -> Unit = {},
     onReady: (Boolean) -> Unit,
 ) {
+    private val app = context.applicationContext
     private val main = Handler(Looper.getMainLooper())
     private var ready = false
     private var closed = false
@@ -65,17 +67,36 @@ class Speaker(
         if (closed || !configure(settings!!.copy(voices = emptyMap())) || !speak(word, volume)) onDone()
     }
 
+    /** Package of the speech engine in use. */
+    fun enginePackage(): String? = if (!ready) null else runCatching { tts.defaultEngine }.getOrNull()
+
     /** Display name of the speech engine in use (the phone's preferred engine), if the system tells. */
     fun engineName(): String? = if (!ready) null else runCatching {
         tts.engines.find { it.name == tts.defaultEngine }?.label?.takeIf { it.isNotBlank() }
     }.getOrNull()
 
+    /**
+     * The engine chosen in the phone's settings, if it is not the one reading. Samsung's engine lets only
+     * selected apps use it (One UI 7 and later); Android then silently connects to another engine.
+     */
+    fun blockedEngineName(): String? = if (!ready) null else runCatching {
+        val preferred = Secure.getString(app.contentResolver, Secure.TTS_DEFAULT_SYNTH)
+        if (preferred.isNullOrBlank() || preferred == tts.defaultEngine) null
+        else app.packageManager.getApplicationInfo(preferred, 0).loadLabel(app.packageManager).toString()
+    }.getOrNull()
+
     /** Offline voices come first. */
     fun voices(lang: String): List<Voice> {
         if (!ready) return emptyList()
-        val all = runCatching { tts.voices }.getOrNull().orEmpty().filter {
-            it.locale.isLanguage(lang) && (it.isNetworkConnectionRequired ||
-                TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED !in it.features.orEmpty())
+        val usable = runCatching { tts.voices }.getOrNull().orEmpty().filter {
+            it.isNetworkConnectionRequired || TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED !in it.features.orEmpty()
+        }
+        // Some online engines (ElevenReader) have multilingual voices labelled with one language only,
+        // but say they speak the language: then their online voices are offered.
+        val all = usable.filter { it.locale.isLanguage(lang) }.ifEmpty {
+            if (runCatching { tts.isLanguageAvailable(voiceLocale(lang)) }.getOrDefault(-1) >= TextToSpeech.LANG_AVAILABLE)
+                usable.filter { it.isNetworkConnectionRequired }
+            else emptyList()
         }
         // At Google, "xx-language" is just another name for the default voice.
         val distinct = all.filterNot { it.name.endsWith("-language") }
@@ -85,7 +106,7 @@ class Speaker(
     /** @return false if there is no usable voice for the language */
     fun configure(s: Settings): Boolean {
         if (!ready) return false
-        val locale = Locale.forLanguageTag(VOICE_LOCALES[s.language] ?: "en-US")
+        val locale = voiceLocale(s.language)
         settings = s
         val all = voices(s.language)
         val offline = all.filterNot { it.isNetworkConnectionRequired }
@@ -122,6 +143,8 @@ class Speaker(
         closed = true
         tts.shutdown()
     }
+
+    private fun voiceLocale(lang: String) = Locale.forLanguageTag(VOICE_LOCALES[lang] ?: "en-US")
 
     /** Engines report the language with two letters ("cs") or three ("ces"). */
     private fun Locale.isLanguage(lang: String) =

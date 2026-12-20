@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
@@ -60,6 +61,8 @@ class MainActivity : ComponentActivity() {
     private var voices by mutableStateOf(emptyList<VoiceOption>())
     private var noVoice by mutableStateOf(false)
     private var engine by mutableStateOf<String?>(null)
+    private var blockedEngine by mutableStateOf<String?>(null)
+    private var voiceAppInUse by mutableStateOf(false)
     private var voiceRefresh: Job? = null
     private lateinit var shownLanguage: String
 
@@ -83,6 +86,8 @@ class MainActivity : ComponentActivity() {
         // Voices may have been added in the system settings, so the engine is opened again.
         speaker = Speaker(this) { ready ->
             engine = speaker?.engineName()
+            blockedEngine = speaker?.blockedEngineName()
+            voiceAppInUse = speaker?.enginePackage() == VOICE_APP
             if (!ready) noVoice = true
             else voiceRefresh = lifecycleScope.launch {
                 // Setting a language makes some engines (Google) download its voices only now,
@@ -157,6 +162,12 @@ class MainActivity : ComponentActivity() {
     private fun installVoice() = openFirst(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA, TTS_SETTINGS)
     private fun ttsSettings() = openFirst(TTS_SETTINGS, android.provider.Settings.ACTION_SETTINGS)
 
+    /** The recommended speech app in Google Play (the store app, or the web page without it). */
+    private fun voiceApp() {
+        listOf("market://details?id=$VOICE_APP", "https://play.google.com/store/apps/details?id=$VOICE_APP")
+            .any { runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(it))) }.isSuccess }
+    }
+
     @Composable
     private fun Root() {
         val s by app.prefs.settings.collectAsStateWithLifecycle()
@@ -195,6 +206,7 @@ class MainActivity : ComponentActivity() {
                     onStats = { screen = Screen.STATS },
                     onAbout = { screen = Screen.ABOUT },
                     onInstallVoice = ::installVoice,
+                    onlineVoices = voices.isNotEmpty() && voices.none { !it.online },
                 )
                 Screen.PLAYING -> lastSession.value?.let { state ->
                     PlayingScreen(
@@ -230,6 +242,8 @@ class MainActivity : ComponentActivity() {
                     onTtsSettings = ::ttsSettings,
                     onCustomWords = { screen = Screen.CUSTOM },
                     onExcludedWords = { screen = Screen.EXCLUDED },
+                    blockedEngine = blockedEngine,
+                    onVoiceApp = if (voiceAppInUse) null else ::voiceApp,
                     onBack = { stopPreview(); screen = Screen.HOME },
                     listState = settingsList,
                 )
@@ -264,5 +278,7 @@ class MainActivity : ComponentActivity() {
         const val VOICE_CHECKS = 30
         const val VOICE_CHECK_MS = 2_000L
         const val TTS_SETTINGS = "com.android.settings.TTS_SETTINGS"
+        /** BookFusion Voice: free, natural offline voices (Supertonic) for many languages. */
+        const val VOICE_APP = "com.bookfusion.voice"
     }
 }

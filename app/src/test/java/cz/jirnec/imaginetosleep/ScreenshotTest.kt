@@ -55,7 +55,7 @@ class ScreenshotTest {
     @Test @Config(qualifiers = "cs-w320dp-h533dp-hdpi") fun playingSmall() =
         shot("playing_small") { PlayingScreen(session.copy(paused = true, remainingMs = 5_000_000, totalMs = 7_200_000), SnackbarHostState(), {}, {}, {}, {}) }
     @Test @Config(qualifiers = "cs-w411dp-h1500dp-xhdpi") fun settings() = shot("settings") {
-        SettingsScreen(settings, List(5) { VoiceOption("v$it", "CZ", it > 1) }, false, "Speech Services by Google", {}, {}, false, {}, {}, {}, {}, {}, {}, {})
+        SettingsScreen(settings, List(5) { VoiceOption("v$it", "CZ", it > 1) }, false, "Speech Services by Google", {}, {}, false, {}, {}, {}, {}, {}, {}, {}, onVoiceApp = {})
     }
     @Test fun stats() = shot("stats") {
         StatsScreen(

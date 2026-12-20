@@ -20,6 +20,8 @@
     <string name="word_removed">“%s” não será mais lida</string>
     <string name="undo">Desfazer</string>
     <string name="no_voice">Seu celular não tem voz offline para este idioma.</string>
+    <string name="choose_online_voice">Abaixo você pode escolher uma voz online. Ela precisa de internet e envia as palavras ao provedor de voz.</string>
+    <string name="online_voice_in_settings">Você pode escolher uma voz online em Configurações → Voz.</string>
     <string name="install_voice">Instalar voz</string>
     <string name="tts_settings">Configurações de voz do celular</string>
     <string name="language">Idioma</string>
@@ -27,7 +29,10 @@
     <string name="voice">Voz</string>
     <string name="voice_n">Voz %d</string>
     <string name="voice_engine">Vozes fornecidas por</string>
+    <string name="voice_engine_blocked">%1$s só permite que apps selecionados usem suas vozes, por isso quem lê é %2$s.</string>
     <string name="voice_engine_hint">As vozes vêm de um app separado no seu celular. Para ter outras vozes, instale outro app de voz do Google Play e escolha-o como preferido nas configurações de voz do celular.</string>
+    <string name="voice_tip">Dica: BookFusion Voice é um app gratuito com vozes muito naturais para muitos idiomas, que funcionam sem internet. Nele, escolha uma voz Supertonic.</string>
+    <string name="voice_tip_open">Baixar BookFusion Voice</string>
     <string name="voice_hint">Toque em uma voz para ouvi-la. O Android não informa se uma voz é masculina ou feminina. Vozes online precisam de conexão com a internet e enviam as palavras ao provedor de voz. Sem conexão, é usada uma voz offline.</string>
     <string name="voice_online">online</string>
     <string name="voice_offline">offline</string>

@@ -20,6 +20,8 @@
     <string name="word_removed">„%s” nie będzie już czytane</string>
     <string name="undo">Cofnij</string>
     <string name="no_voice">W telefonie brakuje głosu offline dla tego języka.</string>
+    <string name="choose_online_voice">Poniżej możesz wybrać głos online. Wymaga internetu i wysyła słowa do dostawcy mowy.</string>
+    <string name="online_voice_in_settings">Głos online możesz wybrać w Ustawienia → Głos.</string>
     <string name="install_voice">Zainstaluj głos</string>
     <string name="tts_settings">Ustawienia mowy w telefonie</string>
     <string name="language">Język</string>
@@ -27,7 +29,10 @@
     <string name="voice">Głos</string>
     <string name="voice_n">Głos %d</string>
     <string name="voice_engine">Głosy dostarcza</string>
+    <string name="voice_engine_blocked">%1$s pozwala korzystać ze swoich głosów tylko wybranym aplikacjom, dlatego czyta %2$s.</string>
     <string name="voice_engine_hint">Głosy pochodzą z osobnej aplikacji w telefonie. Aby mieć inne głosy, zainstaluj z Google Play inną aplikację z głosami i wybierz ją jako preferowaną w ustawieniach mowy telefonu.</string>
+    <string name="voice_tip">Wskazówka: BookFusion Voice to bezpłatna aplikacja z bardzo naturalnymi głosami dla wielu języków, działającymi bez internetu. Wybierz w niej głos Supertonic.</string>
+    <string name="voice_tip_open">Pobierz BookFusion Voice</string>
     <string name="voice_hint">Dotknij głosu, aby go odsłuchać. Android nie podaje, czy głos jest męski, czy żeński. Głosy online wymagają internetu i wysyłają słowa do dostawcy mowy. Bez połączenia używany jest głos offline.</string>
     <string name="voice_online">online</string>
     <string name="voice_offline">offline</string>

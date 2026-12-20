@@ -56,6 +56,8 @@ fun HomeScreen(
     onStats: () -> Unit,
     onAbout: () -> Unit,
     onInstallVoice: () -> Unit,
+    /** The engine has online voices only; one can be chosen in the settings. */
+    onlineVoices: Boolean = false,
 ) = NightSky {
     Column(Modifier.fillMaxSize().safeDrawingPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
         Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -75,10 +77,13 @@ fun HomeScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            // On a short screen (or in landscape) the time picker takes priority.
+            // On a short screen (or in landscape) the time picker takes priority,
+            // and a missing voice warning is more important than the moon.
             if (LocalConfiguration.current.screenHeightDp >= 640) {
-                GlowingMoon()
-                Spacer(Modifier.height(24.dp))
+                if (!noVoice) {
+                    GlowingMoon()
+                    Spacer(Modifier.height(24.dp))
+                }
                 Text(
                     stringResource(R.string.tagline),
                     color = Muted,
@@ -102,6 +107,7 @@ fun HomeScreen(
                 Spacer(Modifier.height(16.dp))
                 GlassCard(Modifier.widthIn(max = 420.dp)) {
                     Text(stringResource(R.string.no_voice), color = Moon)
+                    if (onlineVoices) Hint(stringResource(R.string.online_voice_in_settings))
                     TextButton(onInstallVoice, Modifier.align(Alignment.End)) { Text(stringResource(R.string.install_voice)) }
                 }
             }

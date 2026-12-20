@@ -20,6 +20,8 @@
     <string name="word_removed">‘%s’ wordt niet meer voorgelezen</string>
     <string name="undo">Ongedaan maken</string>
     <string name="no_voice">Je telefoon heeft geen offline stem voor deze taal.</string>
+    <string name="choose_online_voice">Hieronder kun je een online stem kiezen. Die heeft internet nodig en stuurt de woorden naar de spraakaanbieder.</string>
+    <string name="online_voice_in_settings">In Instellingen → Stem kun je een online stem kiezen.</string>
     <string name="install_voice">Stem installeren</string>
     <string name="tts_settings">Spraakinstellingen van de telefoon</string>
     <string name="language">Taal</string>
@@ -27,7 +29,10 @@
     <string name="voice">Stem</string>
     <string name="voice_n">Stem %d</string>
     <string name="voice_engine">Stemmen geleverd door</string>
+    <string name="voice_engine_blocked">%1$s laat alleen bepaalde apps zijn stemmen gebruiken, daarom leest %2$s voor.</string>
     <string name="voice_engine_hint">De stemmen komen uit een aparte app op je telefoon. Wil je andere stemmen, installeer dan een andere spraakapp uit Google Play en kies die als voorkeur in de spraakinstellingen van de telefoon.</string>
+    <string name="voice_tip">Tip: BookFusion Voice is een gratis app met heel natuurlijke stemmen voor veel talen, die zonder internet werken. Kies daarin een Supertonic-stem.</string>
+    <string name="voice_tip_open">BookFusion Voice downloaden</string>
     <string name="voice_hint">Tik op een stem om hem te horen. Android vermeldt niet of een stem mannelijk of vrouwelijk is. Online stemmen hebben een internetverbinding nodig en sturen de woorden naar de spraakaanbieder. Zonder verbinding wordt een offline stem gebruikt.</string>
     <string name="voice_online">online</string>
     <string name="voice_offline">offline</string>

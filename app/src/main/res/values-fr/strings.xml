@@ -20,6 +20,8 @@
     <string name="word_removed">« %s » ne sera plus lu</string>
     <string name="undo">Annuler</string>
     <string name="no_voice">Le téléphone n\'a pas de voix hors ligne pour cette langue.</string>
+    <string name="choose_online_voice">Vous pouvez choisir une voix en ligne ci-dessous. Elle a besoin d\'internet et envoie les mots au fournisseur de voix.</string>
+    <string name="online_voice_in_settings">Vous pouvez choisir une voix en ligne dans Paramètres → Voix.</string>
     <string name="install_voice">Installer une voix</string>
     <string name="tts_settings">Paramètres vocaux du téléphone</string>
     <string name="language">Langue</string>
@@ -27,7 +29,10 @@
     <string name="voice">Voix</string>
     <string name="voice_n">Voix %d</string>
     <string name="voice_engine">Voix fournies par</string>
+    <string name="voice_engine_blocked">%1$s ne permet d\'utiliser ses voix qu\'à certaines applications, c\'est donc %2$s qui lit.</string>
     <string name="voice_engine_hint">Les voix viennent d\'une application distincte du téléphone. Pour d\'autres voix, installez une autre application de voix depuis Google Play et choisissez-la comme préférée dans les paramètres vocaux du téléphone.</string>
+    <string name="voice_tip">Astuce : BookFusion Voice est une application gratuite avec des voix très naturelles pour de nombreuses langues, qui fonctionnent sans internet. Choisissez-y une voix Supertonic.</string>
+    <string name="voice_tip_open">Obtenir BookFusion Voice</string>
     <string name="voice_hint">Touchez une voix pour l\'écouter. Android n\'indique pas si une voix est masculine ou féminine. Les voix en ligne ont besoin d\'internet et envoient les mots au fournisseur de synthèse vocale. Sans connexion, une voix hors ligne est utilisée.</string>
     <string name="voice_online">en ligne</string>
     <string name="voice_offline">hors ligne</string>

@@ -20,6 +20,8 @@
     <string name="word_removed">Slovo „%s“ už neuslyšíte</string>
     <string name="undo">Vrátit</string>
     <string name="no_voice">V telefonu chybí hlas pro tento jazyk, který funguje bez internetu.</string>
+    <string name="choose_online_voice">Níže si můžete vybrat online hlas. Potřebuje internet a posílá slova poskytovateli řeči.</string>
+    <string name="online_voice_in_settings">V Nastavení → Hlas si můžete vybrat online hlas.</string>
     <string name="install_voice">Nainstalovat hlas</string>
     <string name="tts_settings">Nastavení řeči v telefonu</string>
     <string name="language">Jazyk</string>
@@ -27,7 +29,10 @@
     <string name="voice">Hlas</string>
     <string name="voice_n">Hlas %d</string>
     <string name="voice_engine">Hlasy dodává</string>
+    <string name="voice_engine_blocked">%1$s dovoluje používat své hlasy jen vybraným aplikacím, proto čte %2$s.</string>
     <string name="voice_engine_hint">Hlasy čte samostatná aplikace v telefonu. Chcete-li jiné hlasy, nainstalujte si z Obchodu Play další aplikaci s hlasy a v nastavení řeči v telefonu ji vyberte jako preferovanou.</string>
+    <string name="voice_tip">Tip: BookFusion Voice je bezplatná aplikace s velmi přirozenými hlasy pro mnoho jazyků, které fungují bez internetu. Vyberte v ní hlas Supertonic.</string>
+    <string name="voice_tip_open">Získat BookFusion Voice</string>
     <string name="voice_hint">Klepnutím na hlas si ho přehrajete. Android neuvádí, zda je hlas mužský nebo ženský. Online hlasy potřebují internet a posílají slova poskytovateli řeči. Bez připojení se použije offline hlas.</string>
     <string name="voice_online">online</string>
     <string name="voice_offline">offline</string>

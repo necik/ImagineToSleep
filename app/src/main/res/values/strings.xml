@@ -21,6 +21,8 @@
     <string name="word_removed">“%s” will not be read again</string>
     <string name="undo">Undo</string>
     <string name="no_voice">Your phone has no offline voice for this language.</string>
+    <string name="choose_online_voice">You can choose an online voice below. It needs an internet connection and sends the words to the speech provider.</string>
+    <string name="online_voice_in_settings">You can choose an online voice in Settings → Voice.</string>
     <string name="install_voice">Install voice</string>
     <string name="tts_settings">Phone speech settings</string>
     <string name="language">Language</string>
@@ -28,7 +30,10 @@
     <string name="voice">Voice</string>
     <string name="voice_n">Voice %d</string>
     <string name="voice_engine">Voices provided by</string>
+    <string name="voice_engine_blocked">%1$s lets only selected apps use its voices, so %2$s reads instead.</string>
     <string name="voice_engine_hint">The voices come from a separate app on your phone. For other voices, install another voice app from Google Play and choose it as the preferred one in the phone\'s speech settings.</string>
+    <string name="voice_tip">Tip: BookFusion Voice is a free app with very natural voices for many languages that work without the internet. In it, choose a Supertonic voice.</string>
+    <string name="voice_tip_open">Get BookFusion Voice</string>
     <string name="voice_hint">Tap a voice to hear it. Android does not say whether a voice is male or female. Online voices need an internet connection and send the words to the speech provider. Without a connection, an offline voice is used.</string>
     <string name="voice_online">online</string>
     <string name="voice_offline">offline</string>

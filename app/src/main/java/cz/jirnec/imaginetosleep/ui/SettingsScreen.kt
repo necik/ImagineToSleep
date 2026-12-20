@@ -63,6 +63,10 @@ fun SettingsScreen(
     onExcludedWords: () -> Unit,
     onBack: () -> Unit,
     listState: LazyListState = rememberLazyListState(),
+    /** The phone's preferred engine, if it refuses this app and another one reads instead (Samsung). */
+    blockedEngine: String? = null,
+    /** Opens the recommended speech app in Google Play; null hides the tip (it is already in use). */
+    onVoiceApp: (() -> Unit)? = null,
 ) = SubScreen(stringResource(R.string.settings), onBack, listState = listState) {
     item { SectionTitle(stringResource(R.string.language)) }
     item {
@@ -99,23 +103,31 @@ fun SettingsScreen(
             if (engine != null) {
                 Text(stringResource(R.string.voice_engine), color = Muted, style = MaterialTheme.typography.labelMedium)
                 Text(engine)
+                if (blockedEngine != null) Hint(stringResource(R.string.voice_engine_blocked, blockedEngine, engine))
             }
             Hint(stringResource(R.string.voice_engine_hint))
             FilledTonalButton(onTtsSettings, Modifier.padding(top = 8.dp, bottom = 12.dp)) {
                 Icon(Icons.Rounded.RecordVoiceOver, null, Modifier.padding(end = 8.dp))
                 Text(stringResource(R.string.tts_settings))
             }
+            if (onVoiceApp != null) {
+                Hint(stringResource(R.string.voice_tip))
+                TextButton(onVoiceApp, Modifier.padding(bottom = 8.dp)) { Text(stringResource(R.string.voice_tip_open)) }
+            }
+            val hasOffline = voices.any { !it.online }
             if (noVoice) {
                 Text(stringResource(R.string.no_voice), color = Moon)
+                if (voices.isNotEmpty()) Hint(stringResource(R.string.choose_online_voice))
                 TextButton(onInstallVoice) { Text(stringResource(R.string.install_voice)) }
             }
-            if (voices.size > 1) {
+            // With online voices only, there is no default offline voice to offer.
+            if (voices.size > 1 || voices.isNotEmpty() && !hasOffline) {
                 val showCountry = voices.map { it.country }.filter { it.isNotBlank() }.distinct().size > 1
                 val selected = voices.find { it.id == s.voice }
                 // Start scrolled to the chosen voice so it is visible (item 0 is the default voice).
                 val row = rememberLazyListState(initialFirstVisibleItemIndex = voices.indexOf(selected).coerceAtLeast(0))
                 LazyRow(state = row, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    item {
+                    if (hasOffline) item {
                         Choice(stringResource(R.string.voice_default_offline), selected == null) {
                             onChange { it.copy(voices = it.voices - it.language) }
                             onSample()

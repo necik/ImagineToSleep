@@ -29,15 +29,21 @@ Android 8.0 or newer and a text-to-speech voice installed for the chosen languag
 
 The app does not have voices of its own. The words are read by a separate *speech app* on your phone (Android calls it the text-to-speech engine). Most phones come with Google's speech app, Samsung phones also with Samsung's. Each speech app has its own voices, so installing another one is the way to get a different voice, for example a male one. Google and Samsung offer only one Czech voice, a female one.
 
+**Recommended: [BookFusion Voice](https://play.google.com/store/apps/details?id=com.bookfusion.voice).** It is free, works without an internet connection once a voice is downloaded, and has very natural voices for many languages. The best ones are the *Supertonic* voices, which include several Czech voices, male and female.
+
+Another free option for Czech is [RHVoice](https://play.google.com/store/apps/details?id=com.github.olga_yakovleva.rhvoice.android), with a male Czech voice (Zdeněk).
+
 How to switch to another speech app:
 
-1. Install a speech app from Google Play. For Czech, [RHVoice](https://play.google.com/store/apps/details?id=com.github.olga_yakovleva.rhvoice.android) is free and has a male Czech voice (Zdeněk). It works without an internet connection.
-2. Open the newly installed app and download a voice for your language there (RHVoice offers them in its list of languages).
+1. Install the speech app from Google Play.
+2. Open it and download a voice for your language there (in BookFusion Voice, pick a Supertonic voice).
 3. In Imagine To Sleep, go to **Settings → Voice** and tap **Phone speech settings**. If the button does not take you there, open the phone's Settings and search for "text-to-speech".
 4. Under **Preferred engine**, choose the new speech app. The exact wording differs between phones.
 5. Go back to Imagine To Sleep. In **Settings → Voice** it now shows which speech app provides the voices, and you can tap the voices to hear them.
 
 To return to the original voice, choose the original speech app (for example Google) in step 4.
+
+Samsung's speech app cannot be used: since One UI 7 (Android 15) Samsung lets only selected apps use it. If it is the preferred engine, Android reads with Google's speech app instead, and **Settings → Voice** says so.
 
 ## Building
 
