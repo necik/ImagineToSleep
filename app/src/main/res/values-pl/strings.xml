@@ -73,7 +73,8 @@
     <string name="version">Wersja %s</string>
     <string name="author">Autor</string>
     <string name="license">Licencja</string>
-    <string name="source_code">Strona aplikacji</string>
+    <string name="website">Strona internetowa</string>
+    <string name="source_code">Kod źródłowy</string>
     <string name="technique">Technika</string>
     <string name="technique_text">Aplikacja wykorzystuje technikę cognitive shuffle (serial diverse imagining), opisaną przez kanadyjskiego kognitywistę Luca Beaudoina. Wyobrażanie sobie niepowiązanych obrazów naśladuje rozproszone myśli, które w naturalny sposób poprzedzają sen, i odwraca uwagę od zmartwień.</string>
     <string name="how_to">Jak to działa</string>

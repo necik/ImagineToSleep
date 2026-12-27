@@ -73,7 +73,8 @@
     <string name="version">Versione %s</string>
     <string name="author">Autore</string>
     <string name="license">Licenza</string>
-    <string name="source_code">Pagina dell\'app</string>
+    <string name="website">Sito web</string>
+    <string name="source_code">Codice sorgente</string>
     <string name="technique">La tecnica</string>
     <string name="technique_text">L\'app usa la tecnica del cognitive shuffle (serial diverse imagining), descritta dallo scienziato cognitivo canadese Luc Beaudoin. Immaginare figure scollegate imita i pensieri sparsi che precedono naturalmente il sonno e distoglie la mente dalle preoccupazioni.</string>
     <string name="how_to">Come si usa</string>

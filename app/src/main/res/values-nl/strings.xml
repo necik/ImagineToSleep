@@ -73,7 +73,8 @@
     <string name="version">Versie %s</string>
     <string name="author">Auteur</string>
     <string name="license">Licentie</string>
-    <string name="source_code">Pagina van de app</string>
+    <string name="website">Website</string>
+    <string name="source_code">Broncode</string>
     <string name="technique">De techniek</string>
     <string name="technique_text">De app gebruikt de techniek cognitive shuffle (serial diverse imagining), beschreven door de Canadese cognitiewetenschapper Luc Beaudoin. Losse, ongerelateerde beelden voorstellen bootst de verspreide gedachten na die vanzelf aan de slaap voorafgaan en leidt je af van je zorgen.</string>
     <string name="how_to">Zo gebruik je het</string>

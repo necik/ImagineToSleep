@@ -73,7 +73,8 @@
     <string name="version">Verze %s</string>
     <string name="author">Autor</string>
     <string name="license">Licence</string>
-    <string name="source_code">Stránka aplikace</string>
+    <string name="website">Web</string>
+    <string name="source_code">Zdrojový kód</string>
     <string name="technique">Technika</string>
     <string name="technique_text">Aplikace využívá techniku cognitive shuffle (serial diverse imagining), kterou popsal kanadský kognitivní vědec Luc Beaudoin. Představování nesouvisejících obrazů napodobuje roztříštěné myšlenky, které přirozeně předcházejí spánku, a odvádí pozornost od starostí.</string>
     <string name="how_to">Jak na to</string>

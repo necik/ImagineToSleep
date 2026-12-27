@@ -73,7 +73,8 @@
     <string name="version">Version %s</string>
     <string name="author">Autor</string>
     <string name="license">Lizenz</string>
-    <string name="source_code">Seite der App</string>
+    <string name="website">Website</string>
+    <string name="source_code">Quellcode</string>
     <string name="technique">Die Technik</string>
     <string name="technique_text">Die App nutzt die Technik Cognitive Shuffle (Serial Diverse Imagining), die der kanadische Kognitionswissenschaftler Luc Beaudoin beschrieben hat. Sich zusammenhanglose Bilder vorzustellen ahmt die verstreuten Gedanken nach, die dem Schlaf natürlich vorausgehen, und lenkt von Sorgen ab.</string>
     <string name="how_to">So geht es</string>

@@ -27,7 +27,21 @@ import androidx.compose.ui.unit.sp
 import cz.jirnec.imaginetosleep.BuildConfig
 import cz.jirnec.imaginetosleep.R
 
+private const val WEBSITE_URL = "https://imaginetosleep.jirnec.cz"
 private const val GITHUB_URL = "https://github.com/necik/ImagineToSleep"
+
+@Composable
+private fun Link(label: Int, url: String) {
+    val uri = LocalUriHandler.current
+    Column(
+        Modifier.fillMaxWidth()
+            .clickable(role = Role.Button) { runCatching { uri.openUri(url) } }
+            .padding(vertical = 6.dp),
+    ) {
+        Text(stringResource(label), color = Muted, style = MaterialTheme.typography.labelMedium)
+        Text(url.removePrefix("https://"), color = Lavender)
+    }
+}
 
 @Composable
 fun AboutScreen(onBack: () -> Unit) = SubScreen(stringResource(R.string.about), onBack) {
@@ -46,15 +60,8 @@ fun AboutScreen(onBack: () -> Unit) = SubScreen(stringResource(R.string.about), 
         GlassCard {
             Fact(R.string.author, "Jiří Nečas")
             Fact(R.string.license, "GNU GPL 3.0")
-            val uri = LocalUriHandler.current
-            Column(
-                Modifier.fillMaxWidth()
-                    .clickable(role = Role.Button) { runCatching { uri.openUri(GITHUB_URL) } }
-                    .padding(vertical = 6.dp),
-            ) {
-                Text(stringResource(R.string.source_code), color = Muted, style = MaterialTheme.typography.labelMedium)
-                Text(GITHUB_URL.removePrefix("https://"), color = Lavender)
-            }
+            Link(R.string.website, WEBSITE_URL)
+            Link(R.string.source_code, GITHUB_URL)
         }
     }
     item { SectionTitle(stringResource(R.string.technique)) }

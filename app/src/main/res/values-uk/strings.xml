@@ -73,7 +73,8 @@
     <string name="version">Версія %s</string>
     <string name="author">Автор</string>
     <string name="license">Ліцензія</string>
-    <string name="source_code">Сторінка застосунку</string>
+    <string name="website">Вебсайт</string>
+    <string name="source_code">Вихідний код</string>
     <string name="technique">Техніка</string>
     <string name="technique_text">Застосунок використовує техніку cognitive shuffle (serial diverse imagining), яку описав канадський когнітивний науковець Люк Бодуен. Уявлення не пов’язаних між собою образів наслідує розрізнені думки, що природно передують сну, і відволікає від турбот.</string>
     <string name="how_to">Як користуватися</string>

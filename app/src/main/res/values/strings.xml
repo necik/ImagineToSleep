@@ -74,7 +74,8 @@
     <string name="version">Version %s</string>
     <string name="author">Author</string>
     <string name="license">License</string>
-    <string name="source_code">App page</string>
+    <string name="website">Website</string>
+    <string name="source_code">Source code</string>
     <string name="technique">The technique</string>
     <string name="technique_text">The app uses the cognitive shuffle technique (serial diverse imagining), described by Canadian cognitive scientist Luc Beaudoin. Picturing unrelated images mimics the scattered thoughts that naturally come before sleep and takes your mind off your worries.</string>
     <string name="how_to">How to use it</string>
