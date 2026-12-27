@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Imagine To Sleep – fall asleep by imagining words</title>
+  <meta name="description" content="A free Android app that helps you fall asleep: a calm voice reads random, easy to picture words and you imagine them.">
+  <meta name="theme-color" content="#14163A">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <meta property="og:title" content="Imagine To Sleep">
+  <meta property="og:description" content="Fall asleep by imagining simple things. A free Android app.">
+  <meta property="og:image" content="https://imaginetosleep.jirnec.cz/img/home-en.png">
+  <script src="i18n.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <a class="brand" href="./"><img src="img/icon.svg" alt="" width="36" height="36"><span>Imagine To Sleep</span></a>
+    <label class="lang">
+      <span class="sr" data-i18n="language">Language</span>
+      <select id="lang" aria-label="Language"></select>
+    </label>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <div class="moon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12,3a9,9 0,1 0,9 9c0,-0.46 -0.04,-0.92 -0.1,-1.36a5.389,5.389 0,0 1,-4.4 2.26,5.403 5.403,0 0,1 -3.14,-9.8c-0.44,-0.06 -0.9,-0.1 -1.36,-0.1z"/></svg>
+        </div>
+        <h1 data-i18n="headline">Fall asleep by imagining simple things</h1>
+        <p class="lead" data-i18n="lead">A calm voice reads you a random, easy to picture word every few seconds. You imagine it, let it go and wait for the next one. Your mind stops going round in circles and sleep comes on its own.</p>
+        <a id="download" class="button" href="https://github.com/necik/ImagineToSleep/releases/latest">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 20h14v-2H5v2zm7-18v10.17l-3.59-3.58L7 10l5 5 5-5-1.41-1.41L13 12.17V2h-2z"/></svg>
+          <span data-i18n="download">Download for Android</span>
+        </a>
+        <p class="dl-meta"><span id="dl-meta" data-i18n="dl_meta_plain">Android 8.0 or newer</span></p>
+        <p class="free" data-i18n="free">Free, no ads, open source.</p>
+      </div>
+      <div class="shots">
+        <img id="shot-home" src="img/home-en.png" width="540" height="1110" alt="Home screen" data-i18n-alt="alt_home">
+        <img id="shot-playing" src="img/playing-en.png" width="540" height="1110" alt="Reading words" data-i18n-alt="alt_playing" loading="lazy">
+      </div>
+    </section>
+
+    <section class="card" id="how">
+      <h2 data-i18n="how_title">How it works</h2>
+      <p data-i18n="how_text">The app uses the cognitive shuffle technique (serial diverse imagining), described by Canadian cognitive scientist Luc Beaudoin. Picturing unrelated images mimics the scattered thoughts that naturally come before sleep and takes your mind off your worries.</p>
+      <ol class="steps">
+        <li data-i18n="how_1">Lie down, close your eyes and put the phone aside. You can let the screen turn off.</li>
+        <li data-i18n="how_2">When you hear a word, picture it. A cat: what colour is it, what is it doing?</li>
+        <li data-i18n="how_3">Do not connect the words into a story. When the next one comes, just let the picture go.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="features">
+      <h2 data-i18n="features_title">What the app offers</h2>
+      <ul class="features">
+        <li data-i18n="f_words">More than 2,300 easy to picture words in each of 11 languages: things, animals, places, people and activities. A word repeats only after all the others have been read.</li>
+        <li data-i18n="f_timer">A timer from a few minutes to several hours. At the end the words gradually get quieter.</li>
+        <li data-i18n="f_sound">Background sound: white noise, brown noise or rain.</li>
+        <li data-i18n="f_custom">Your own words, and words you never want to hear again.</li>
+        <li data-i18n="f_stats">Simple sleep statistics and a home screen widget.</li>
+        <li data-i18n="f_privacy">The app has no internet access and collects no data. Everything stays on your phone.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="install">
+      <h2 data-i18n="install_title">Installing the app</h2>
+      <p data-i18n="install_intro">Imagine To Sleep is not in Google Play. You download it here as an APK file (the installation file of an Android app) and install it yourself. It takes a minute:</p>
+      <ol class="steps">
+        <li data-i18n="install_1">Tap <b>Download for Android</b> above and download the file.</li>
+        <li data-i18n="install_2">Open the downloaded file, from the notification or from the Downloads folder.</li>
+        <li data-i18n="install_3">Android asks whether to allow installing apps from this source (your browser or file manager). Allow it, go back and tap Install.</li>
+        <li data-i18n="install_4">If Google Play Protect warns about an unknown app, open the details and choose to install anyway. The app is signed by its author and its complete source code is public on GitHub.</li>
+      </ol>
+      <h3 data-i18n="diff_title">How is this different from Google Play?</h3>
+      <ul class="features">
+        <li data-i18n="diff_1">Updates are not automatic. Download the new version from this page and install it over the old one. Your settings and statistics stay.</li>
+        <li data-i18n="diff_2">Android asks once for permission to install apps from your browser. You can turn it off again in the phone settings afterwards.</li>
+        <li data-i18n="diff_3">There is no store in between: no account, no payment, the app comes straight from its author.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="voices">
+      <h2 data-i18n="voices_title">Better voices: BookFusion Voice</h2>
+      <p data-i18n="voices_intro">The app has no voices of its own. The words are read by a speech app on your phone (the text-to-speech engine). Phones usually come with Google's speech app, which has only one or a few voices for each language. For the most natural voices we recommend the free BookFusion Voice app with Supertonic voices.</p>
+      <p data-i18n="voices_about">Supertonic is a modern speech model from the South Korean company Supertone, published as an open model. Its third version from 2026 speaks 31 languages, including all languages of this app. It has 10 voices, 5 female and 5 male, and each of them speaks every language. Supertonic runs entirely in your phone: once a voice is downloaded, it needs no internet connection and sends nothing anywhere.</p>
+      <ol class="steps">
+        <li data-i18n="voices_1">Install <a href="https://play.google.com/store/apps/details?id=com.bookfusion.voice">BookFusion Voice</a> from Google Play.</li>
+        <li data-i18n="voices_2">Open BookFusion Voice, download the Supertonic voices and choose the one you like.</li>
+        <li data-i18n="voices_3">In Imagine To Sleep, open <b>Settings → Voice</b> and tap <b>Phone speech settings</b>. Choose BookFusion Voice as the preferred engine.</li>
+        <li data-i18n="voices_4">Go back to Imagine To Sleep. <b>Settings → Voice</b> now shows BookFusion Voice. Tap <b>Preview</b> to hear it.</li>
+      </ol>
+      <a class="button small" href="https://play.google.com/store/apps/details?id=com.bookfusion.voice" data-i18n="voices_button">Get BookFusion Voice</a>
+    </section>
+
+    <section class="card tip" id="tip">
+      <h2 data-i18n="tip_title">Tip: brown noise</h2>
+      <p data-i18n="tip_text">In <b>Settings → Background sound</b>, turn on <b>Brown noise</b> at about 70 % volume. Its deep, steady rumble softens the voice just enough, so the next words are less likely to wake you up again after you fall asleep.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="https://github.com/necik/ImagineToSleep" data-i18n="github">The app on GitHub</a> · <a href="https://github.com/necik/ImagineToSleep/issues" data-i18n="issues">Report a bug or suggest an improvement</a></p>
+    <p data-i18n="footer_license">Author: Jiří Nečas · License GNU GPL 3.0</p>
+    <p class="muted" data-i18n="footer_privacy">This website uses no cookies and no tracking.</p>
+  </footer>
+</body>
+</html>

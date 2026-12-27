@@ -5,6 +5,8 @@
 
 An Android app that helps you fall asleep. It speaks random words at regular intervals and you picture each one. Unrelated images break the loop of worrying thoughts. The technique is known as *cognitive shuffle* (serial diverse imagining) and was described by Canadian cognitive scientist Luc Beaudoin.
 
+Website with download and installation guide: **https://imaginetosleep.jirnec.cz**
+
 ## Features
 
 - adjustable session length and an interval of 5–25 seconds per word
@@ -69,6 +71,14 @@ Sources:
 - [WordNet 3.1](https://wordnet.princeton.edu), © Princeton University
 
 The Dutch, French, German, Italian, Polish, Portuguese (Brazilian), Slovak, Spanish and Ukrainian lists were translated from the English and Czech selection with the help of AI and checked against the same frequency lists and Wiktionary.
+
+## Website
+
+The static website in `website/` is published to GitHub Pages by `.github/workflows/pages.yml` on every push to `main` that changes it.
+
+- Texts in all languages live in `tools/website_texts.py`. Run `python tools/website_texts.py` after changing them or the app's strings: it writes `website/i18n.js` (button names and the technique description come from `strings.xml`) and the English text in `website/index.html`.
+- The language follows the browser, with English as fallback; the visitor can switch it. The download button points to the APK of the latest release (GitHub API).
+- Screenshots: `./gradlew -I C:/android_projects/gradle-home/init.gradle testDebugUnitTest --tests '*WebsiteShots*' -Proborazzi.test.record=true` writes them to `app/build/screenshots/web/`; copy them to `website/img/`.
 
 ## Sound and font
 
