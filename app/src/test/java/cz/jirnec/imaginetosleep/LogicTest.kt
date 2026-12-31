@@ -2,6 +2,8 @@ package cz.jirnec.imaginetosleep
 
 import cz.jirnec.imaginetosleep.data.LANGUAGES
 import cz.jirnec.imaginetosleep.data.WordDeck
+import cz.jirnec.imaginetosleep.data.WordSets
+import java.nio.charset.Charset
 import cz.jirnec.imaginetosleep.sleep.NOISE_RATE
 import cz.jirnec.imaginetosleep.sleep.fadeProgress
 import cz.jirnec.imaginetosleep.sleep.generateNoise
@@ -89,6 +91,28 @@ class LogicTest {
             val word = Regex("$first([$inner$extra-]*\\p{Ll})?")
             list.filterNot { it.matches(word) }.let { assertTrue("$lang: $it", it.isEmpty()) }
         }
+    }
+
+    @Test fun importSeparatesByCommaSemicolonAndLineButKeepsPhrases() {
+        val text = "kočka, chalupa u lesa;\r\n\r\n  modré   moře ,\n\"Rex\";;\npes"
+        assertEquals(listOf("kočka", "chalupa u lesa", "modré moře", "Rex", "pes"), WordSets.parse(text.toByteArray()))
+    }
+
+    @Test fun importReadsCommonEncodings() {
+        val text = "žluťoučký kůň, příšerně"
+        val expected = listOf("žluťoučký kůň", "příšerně")
+        assertEquals(expected, WordSets.parse(text.toByteArray(Charsets.UTF_8)))
+        assertEquals(expected, WordSets.parse(byteArrayOf(0xEF.toByte(), 0xBB.toByte(), 0xBF.toByte()) + text.toByteArray()))
+        assertEquals(expected, WordSets.parse(text.toByteArray(Charset.forName("windows-1250"))))
+        assertEquals(expected, WordSets.parse(byteArrayOf(0xFF.toByte(), 0xFE.toByte()) + text.toByteArray(Charsets.UTF_16LE)))
+        assertEquals(listOf("кіт", "м’яч"), WordSets.parse("кіт\nм’яч".toByteArray()))
+    }
+
+    @Test fun mergeSkipsDuplicatesAndInvalidItems() {
+        val (words, result) = WordSets.merge(listOf("Kočka"), listOf("kočka", "pes", "Pes", " ", "x".repeat(61), "les"))
+        assertEquals(listOf("Kočka", "pes", "les"), words)
+        assertEquals(2, result.added)
+        assertEquals(4, result.skipped)
     }
 
     @Test fun clock() {

@@ -10,21 +10,28 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.FileDownload
 import androidx.compose.material.icons.rounded.RecordVoiceOver
 import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -40,6 +47,7 @@ import cz.jirnec.imaginetosleep.data.BackgroundSound
 import cz.jirnec.imaginetosleep.data.LANGUAGES
 import cz.jirnec.imaginetosleep.data.LANGUAGE_NAMES
 import cz.jirnec.imaginetosleep.data.Settings
+import cz.jirnec.imaginetosleep.data.WordSet
 import kotlin.math.roundToInt
 
 /** A voice to choose; the country is shown only where there are several. */
@@ -59,7 +67,6 @@ fun SettingsScreen(
     onStopBackground: () -> Unit,
     onInstallVoice: () -> Unit,
     onTtsSettings: () -> Unit,
-    onCustomWords: () -> Unit,
     onExcludedWords: () -> Unit,
     onBack: () -> Unit,
     listState: LazyListState = rememberLazyListState(),
@@ -67,6 +74,12 @@ fun SettingsScreen(
     blockedEngine: String? = null,
     /** Opens the recommended speech app in Google Play; null hides the tip (it is already in use). */
     onVoiceApp: (() -> Unit)? = null,
+    sets: List<WordSet> = emptyList(),
+    /** Number of words in the default set of the language. */
+    defaultWords: Int = 0,
+    onOpenSet: (String) -> Unit = {},
+    onNewSet: () -> Unit = {},
+    onImportSet: () -> Unit = {},
 ) = SubScreen(stringResource(R.string.settings), onBack, listState = listState) {
     item { SectionTitle(stringResource(R.string.language)) }
     item {
@@ -190,10 +203,40 @@ fun SettingsScreen(
     item { SectionTitle(stringResource(R.string.words)) }
     item {
         GlassCard {
-            LinkRow(R.string.custom_words, s.customWords.size, onCustomWords)
-            LinkRow(R.string.excluded_words, s.excludedWords.size, onExcludedWords)
+            val active = s.wordSet?.takeIf { id -> sets.any { it.id == id } }
+            SetRow(stringResource(R.string.default_set), defaultWords, active == null, { onChange { it.copy(wordSet = null) } })
+            sets.forEach { set ->
+                SetRow(set.name, set.words.size, active == set.id, { onChange { it.copy(wordSet = set.id) } }) { onOpenSet(set.id) }
+            }
+            FlowRow(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilledTonalButton(onNewSet) {
+                    Icon(Icons.Rounded.Add, null, Modifier.padding(end = 8.dp))
+                    Text(stringResource(R.string.new_set))
+                }
+                FilledTonalButton(onImportSet) {
+                    Icon(Icons.Rounded.FileDownload, null, Modifier.padding(end = 8.dp))
+                    Text(stringResource(R.string.import_file))
+                }
+            }
         }
     }
+    item { Hint(stringResource(R.string.set_hint)) }
+    item { GlassCard { LinkRow(R.string.excluded_words, s.excludedWords.size, onExcludedWords) } }
+}
+
+/** A word set to choose; user sets have an edit button. */
+@Composable
+private fun SetRow(name: String, count: Int, selected: Boolean, onSelect: () -> Unit, onEdit: (() -> Unit)? = null) = Row(
+    Modifier.fillMaxWidth().selectable(selected, role = Role.RadioButton, onClick = onSelect).padding(vertical = 2.dp),
+    verticalAlignment = Alignment.CenterVertically,
+) {
+    RadioButton(selected, null, Modifier.padding(end = 12.dp))
+    Column(Modifier.weight(1f)) {
+        Text(name)
+        Text(pluralStringResource(R.plurals.n_words, count, count), color = Muted, style = MaterialTheme.typography.bodySmall)
+    }
+    if (onEdit != null) IconButton(onEdit) { Icon(Icons.Rounded.Edit, stringResource(R.string.edit_set, name), tint = Lavender) }
+    else Spacer(Modifier.size(48.dp))
 }
 
 @Composable

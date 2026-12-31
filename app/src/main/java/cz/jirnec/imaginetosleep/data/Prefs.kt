@@ -40,12 +40,13 @@ data class Settings(
     val fadeOut: Boolean = true,
     val background: BackgroundSound = BackgroundSound.NONE,
     val backgroundVolume: Float = 0.25f,
-    val custom: Map<String, Set<String>> = emptyMap(),
+    /** Id of the active user word set; null = the default words of the language. */
+    val wordSet: String? = null,
+    /** Default words the user never wants to hear, per language. */
     val excluded: Map<String, Set<String>> = emptyMap(),
     val introSeen: Boolean = false,
 ) {
     val voice get() = voices[language]
-    val customWords get() = custom[language].orEmpty()
     val excludedWords get() = excluded[language].orEmpty()
 }
 
@@ -73,7 +74,7 @@ class Prefs(context: Context) {
             background = runCatching { BackgroundSound.valueOf(sp.getString("bg", "NONE")!!) }
                 .getOrDefault(BackgroundSound.NONE),
             backgroundVolume = sp.getFloat(BG_VOLUME, d.backgroundVolume),
-            custom = LANGUAGES.associateWith { sp.getStringSet("custom_$it", null)?.toSet().orEmpty() },
+            wordSet = sp.getString("word_set", null),
             excluded = LANGUAGES.associateWith { sp.getStringSet("excluded_$it", null)?.toSet().orEmpty() },
             introSeen = sp.getBoolean("intro", false),
         )
@@ -95,7 +96,7 @@ class Prefs(context: Context) {
             putBoolean("fade", s.fadeOut)
             putString("bg", s.background.name)
             putFloat(BG_VOLUME, s.backgroundVolume)
-            s.custom.forEach { (l, w) -> putStringSet("custom_$l", w) }
+            putString("word_set", s.wordSet)
             s.excluded.forEach { (l, w) -> putStringSet("excluded_$l", w) }
             putBoolean("intro", s.introSeen)
         }.apply()
@@ -106,20 +107,22 @@ class Prefs(context: Context) {
         it.copy(excluded = it.excluded + (lang to if (excluded) set + word else set - word))
     }
 
-    fun addCustom(lang: String, word: String) = update {
-        it.copy(
-            custom = it.custom + (lang to it.custom[lang].orEmpty() + word),
-            excluded = it.excluded + (lang to it.excluded[lang].orEmpty() - word),
-        )
+    /**
+     * Own words of version 1.3 and older, which were mixed into the default words of each language.
+     * They are handed over once (to become word sets) and removed from the settings.
+     */
+    fun takeLegacyCustom(): Map<String, Set<String>> {
+        val old = LANGUAGES.associateWith { sp.getStringSet("custom_$it", null).orEmpty() }.filterValues { it.isNotEmpty() }
+        if (LANGUAGES.any { sp.contains("custom_$it") }) sp.edit().apply { LANGUAGES.forEach { remove("custom_$it") } }.commit()
+        return old
     }
 
-    fun removeCustom(lang: String, word: String) = update {
-        it.copy(custom = it.custom + (lang to it.custom[lang].orEmpty() - word))
-    }
+    /** Words read recently, per deck: a language (default words) or a user set. */
+    fun loadUsed(deck: String): List<String> =
+        deckSp.getString(deck, null)?.split('\n')?.filter { it.isNotEmpty() }.orEmpty()
 
-    fun loadUsed(lang: String): List<String> =
-        deckSp.getString(lang, null)?.split('\n')?.filter { it.isNotEmpty() }.orEmpty()
+    fun saveUsed(deck: String, used: List<String>) =
+        deckSp.edit().putString(deck, used.joinToString("\n")).apply()
 
-    fun saveUsed(lang: String, used: List<String>) =
-        deckSp.edit().putString(lang, used.joinToString("\n")).apply()
+    fun forgetUsed(deck: String) = deckSp.edit().remove(deck).apply()
 }

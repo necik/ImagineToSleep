@@ -14,7 +14,8 @@ Website with download and installation guide: **https://imaginetosleep.jirnec.cz
 - words are read by the phone's voice even with the screen off; choice of voice (offline or online), speed, pitch and volume
 - gradually quieter towards the end
 - background sound: rain, brown noise or white noise
-- your own words, and exclusion of words you don't want to hear
+- your own word sets, shared by all languages: type in words or phrases, or import them from a text file (separated by commas, semicolons or new lines); export a set to a file
+- exclusion of default words you don't want to hear
 - sleep statistics
 - a home screen widget to start with one tap
 - user interface in the same eleven languages

@@ -8,6 +8,7 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import cz.jirnec.imaginetosleep.data.BackgroundSound
 import cz.jirnec.imaginetosleep.data.Settings
 import cz.jirnec.imaginetosleep.data.SleepRecord
+import cz.jirnec.imaginetosleep.data.WordSet
 import cz.jirnec.imaginetosleep.sleep.SessionState
 import cz.jirnec.imaginetosleep.ui.AboutScreen
 import cz.jirnec.imaginetosleep.ui.HomeScreen
@@ -18,6 +19,7 @@ import cz.jirnec.imaginetosleep.ui.SleepTheme
 import cz.jirnec.imaginetosleep.ui.StatsScreen
 import cz.jirnec.imaginetosleep.ui.VoiceOption
 import cz.jirnec.imaginetosleep.ui.WordListScreen
+import cz.jirnec.imaginetosleep.ui.WordSetScreen
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -43,7 +45,7 @@ class ScreenshotTest {
         shot("font2_$name", content)
     }
 
-    private val settings = Settings("cs", background = BackgroundSound.RAIN, excluded = mapOf("cs" to setOf("žralok", "pavučina")))
+    private val settings = Settings("cs", background = BackgroundSound.RAIN, excluded = mapOf("cs" to setOf("žralok", "pavučina")), wordSet = "b")
     private val session = SessionState(1_200_000, 754_000, 8, words = 55, lastWord = "kočka")
 
     @Composable private fun Home() = HomeScreen(20, false, {}, {}, {}, {}, {}, {})
@@ -55,7 +57,7 @@ class ScreenshotTest {
     @Test @Config(qualifiers = "cs-w320dp-h533dp-hdpi") fun playingSmall() =
         shot("playing_small") { PlayingScreen(session.copy(paused = true, remainingMs = 5_000_000, totalMs = 7_200_000), SnackbarHostState(), {}, {}, {}, {}) }
     @Test @Config(qualifiers = "cs-w411dp-h1500dp-xhdpi") fun settings() = shot("settings") {
-        SettingsScreen(settings, List(5) { VoiceOption("v$it", "CZ", it > 1) }, false, "Speech Services by Google", {}, {}, false, {}, {}, {}, {}, {}, {}, {}, onVoiceApp = {})
+        SettingsScreen(settings, List(5) { VoiceOption("v$it", "CZ", it > 1) }, false, "Speech Services by Google", {}, {}, false, {}, {}, {}, {}, {}, {}, onVoiceApp = {}, sets = listOf(WordSet("a", "Moje slova", listOf("chalupa u lesa", "Rex")), WordSet("b", "Uklidňující slova pro dlouhé večery", List(84) { "s$it" })), defaultWords = 2412)
     }
     @Test fun stats() = shot("stats") {
         StatsScreen(
@@ -68,12 +70,20 @@ class ScreenshotTest {
     }
     @Test fun statsEmpty() = shot("stats_empty") { StatsScreen(emptyList(), "cs", {}, {}, {}) }
     @Test @Config(qualifiers = "cs-w411dp-h1200dp-xhdpi") fun about() = shot("about") { AboutScreen {} }
-    @Test fun custom() = shot("custom") { WordListScreen(setOf("chalupa u lesa", "Rex", "čtyřkolka"), "cs", {}, {}, {}) }
+    @Test fun excluded() = shot("excluded") { WordListScreen(setOf("žralok", "pavučina"), "cs", {}, {}) }
+    private val wordSet = WordSet("a", "Moje slova", listOf("chalupa u lesa", "Rex", "čtyřkolka", "bezpečí", "náruč"))
+    @Test fun wordSet() = shot("word_set") { WordSetScreen(wordSet, "cs", {}, {}, {}, {}, {}, {}, {}) }
+    @Test fun wordSetEmpty() = shot("word_set_empty") { WordSetScreen(wordSet.copy(words = emptyList()), "cs", {}, {}, {}, {}, {}, {}, {}) }
+    @Test @Config(qualifiers = "fr-w320dp-h533dp-hdpi") fun wordSetSmallFr() =
+        shot("word_set_small_fr") { WordSetScreen(wordSet.copy(name = "Mots doux pour les longues soirées"), "fr", {}, {}, {}, {}, {}, {}, {}) }
+    @Test fun homeSet() = shot("home_set") { HomeScreen(20, false, {}, {}, {}, {}, {}, {}, wordSet = "Moje slova") }
+    @Test @Config(qualifiers = "cs-w320dp-h533dp-hdpi") fun homeEmptySetSmall() =
+        shot("home_empty_set_small") { HomeScreen(20, false, {}, {}, {}, {}, {}, {}, wordSet = "Uklidňující slova pro dlouhé večery", noWords = true) }
 
     // Ukrainian uses the system font instead of Quicksand, which has no Cyrillic.
     @Test @Config(qualifiers = "uk-w411dp-h891dp-xhdpi") fun homeUk() = shot("home_uk") { Home() }
     @Test @Config(qualifiers = "uk-w411dp-h1500dp-xhdpi") fun settingsUk() = shot("settings_uk") {
-        SettingsScreen(settings.copy(language = "uk"), List(3) { VoiceOption("v$it", "UA", false) }, false, "RHVoice", {}, {}, false, {}, {}, {}, {}, {}, {}, {})
+        SettingsScreen(settings.copy(language = "uk"), List(3) { VoiceOption("v$it", "UA", false) }, false, "RHVoice", {}, {}, false, {}, {}, {}, {}, {}, {}, sets = listOf(WordSet("a", "Moje slova", listOf("chalupa u lesa", "Rex")), WordSet("b", "Uklidňující slova pro dlouhé večery", List(84) { "s$it" })), defaultWords = 2412)
     }
     @Test @Config(qualifiers = "uk-w411dp-h1200dp-xhdpi") fun aboutUk() = shot("about_uk") { AboutScreen {} }
     @Test @Config(qualifiers = "sk-w411dp-h891dp-xhdpi") fun introSk() = shot("intro_sk") { IntroScreen {} }
@@ -88,7 +98,7 @@ class ScreenshotTest {
     @Test @Config(qualifiers = "de-w411dp-h891dp-xhdpi") fun playingLargeFont() =
         largeFont("playing") { PlayingScreen(session, SnackbarHostState(), {}, {}, {}, {}) }
     @Test @Config(qualifiers = "cs-w411dp-h3200dp-xhdpi") fun settingsLargeFont() = largeFont("settings") {
-        SettingsScreen(settings, List(5) { VoiceOption("v$it", "CZ", it > 1) }, false, "Speech Services by Google", {}, {}, false, {}, {}, {}, {}, {}, {}, {})
+        SettingsScreen(settings, List(5) { VoiceOption("v$it", "CZ", it > 1) }, false, "Speech Services by Google", {}, {}, false, {}, {}, {}, {}, {}, {}, sets = listOf(WordSet("a", "Moje slova", listOf("chalupa u lesa", "Rex")), WordSet("b", "Uklidňující slova pro dlouhé večery", List(84) { "s$it" })), defaultWords = 2412)
     }
     @Test @Config(qualifiers = "cs-w411dp-h2600dp-xhdpi") fun aboutLargeFont() = largeFont("about") { AboutScreen {} }
     @Test fun introLargeFont() = largeFont("intro") { IntroScreen {} }

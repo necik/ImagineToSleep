@@ -141,6 +141,11 @@ class SleepService : Service() {
             stopSelf()
             return
         }
+        // An empty word set (e.g. started from the widget): nothing to read. The app shows why.
+        if (app.words.active(settings.language).isEmpty()) {
+            finish(false)
+            return
+        }
         recorder = Recorder(app.stats)
         SleepWidget.refresh(this)
         wakeLock = getSystemService(PowerManager::class.java)

@@ -58,6 +58,10 @@ fun HomeScreen(
     onInstallVoice: () -> Unit,
     /** The engine has online voices only; one can be chosen in the settings. */
     onlineVoices: Boolean = false,
+    /** Name of the active user word set; null for the default words. */
+    wordSet: String? = null,
+    /** The active word set has no words, so reading cannot start. */
+    noWords: Boolean = false,
 ) = NightSky {
     Column(Modifier.fillMaxSize().safeDrawingPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
         Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -103,6 +107,21 @@ fun HomeScreen(
                     LabeledWheel(durationMin % 60, 60, R.string.minutes) { onDuration(durationMin / 60 * 60 + it) }
                 }
             }
+            if (wordSet != null && !noWords) {
+                Spacer(Modifier.height(14.dp))
+                Text(
+                    stringResource(R.string.active_set, wordSet),
+                    color = Muted,
+                    textAlign = TextAlign.Center,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+            if (noWords) {
+                Spacer(Modifier.height(16.dp))
+                GlassCard(Modifier.widthIn(max = 420.dp)) {
+                    Text(stringResource(R.string.set_empty_warning), color = Moon)
+                }
+            }
             if (noVoice) {
                 Spacer(Modifier.height(16.dp))
                 GlassCard(Modifier.widthIn(max = 420.dp)) {
@@ -114,7 +133,7 @@ fun HomeScreen(
             Spacer(Modifier.height(16.dp))
         }
         SleepButton(
-            enabled = durationMin > 0,
+            enabled = durationMin > 0 && !noWords,
             onClick = onStart,
             modifier = Modifier.padding(horizontal = 24.dp).padding(top = 8.dp, bottom = 28.dp).widthIn(max = 420.dp),
         )
