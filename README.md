@@ -77,7 +77,7 @@ The Dutch, French, German, Italian, Polish, Portuguese (Brazilian), Slovak, Span
 
 ## Website
 
-The static website in `website/` is published by Cloudflare Pages, connected to this repository (output directory `website`, no build command), on every push to `main`. It is served at imaginetosleep.pages.dev and usinator.cz; on usinator.cz it is always in Czech unless `?lang=` says otherwise.
+The static website in `website/` is published by Cloudflare Pages, connected to this repository (output directory `website`, no build command), on every push to `main`. It is served at imaginetosleep.pages.dev and usinator.cz; on usinator.cz it is always in Czech unless `?lang=` says otherwise. Each language has its own address for search engines (Czech `usinator.cz/`, Slovak `usinator.cz/?lang=sk`, English `imaginetosleep.pages.dev/`, others `imaginetosleep.pages.dev/?lang=xx`), announced by hreflang links, a canonical link set by `app.js` and `sitemap.xml`.
 
 - Texts in all languages live in `tools/website_texts.py`. Run `python tools/website_texts.py` after changing them or the app's strings: it writes `website/i18n.js` (button names and the technique description come from `strings.xml`) and the English text in `website/index.html`.
 - The language follows the browser, with English as fallback; the visitor can switch it. The download button points to the APK of the latest release (GitHub API).

@@ -47,6 +47,14 @@
     document.documentElement.lang = lang;
     document.title = t.title;
     document.querySelector('meta[name="description"]').content = t.description;
+    // The address search engines should use for this language (the same as in the hreflang links).
+    var canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = LANG_URLS[lang];
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var v = t[el.getAttribute('data-i18n')];
       if (v !== undefined) el.innerHTML = v;
@@ -70,10 +78,10 @@
   select.addEventListener('change', function () {
     stored('lang', select.value);
     apply(select.value);
-    // On the Czech domain the choice stays in the address, otherwise a reload would show Czech again.
+    // The address shows the language, so a copied link opens the page in the same language.
     var url = new URL(location.href);
-    if (CZECH_DOMAIN && select.value !== 'cs') url.searchParams.set('lang', select.value);
-    else url.searchParams.delete('lang');
+    if (CZECH_DOMAIN && select.value === 'cs') url.searchParams.delete('lang');
+    else url.searchParams.set('lang', select.value);
     history.replaceState(null, '', url);
   });
   apply(detect());

@@ -172,7 +172,6 @@ footer {
   font-size: 0.95rem;
 }
 footer p { margin: 0.4em 0; }
-.muted { opacity: 0.75; }
 
 @media (max-width: 800px) {
   .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 10px; text-align: center; }

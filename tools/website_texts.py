@@ -62,7 +62,6 @@ T['en'] = dict(
     tip_text='In <b>{settings} → {background}</b>, turn on <b>{brown}</b> at about 70 % volume. Its deep, steady rumble softens the voice just enough, so the next words are less likely to wake you up again after you fall asleep.',
     github='The app on GitHub', issues='Report a bug or suggest an improvement',
     footer_license='Author: Jiří Nečas · License GNU GPL 3.0',
-    footer_privacy='This website uses no cookies and no tracking.',
 )
 
 T['cs'] = dict(
@@ -106,7 +105,6 @@ T['cs'] = dict(
     tip_text='V <b>{settings} → {background}</b> zapněte <b>{brown}</b> zhruba na 70 % hlasitosti. Jeho hluboké, stálé hučení hlas právě dostatečně ztlumí, takže vás po usnutí další slova tak snadno znovu neprobudí.',
     github='Aplikace na GitHubu', issues='Nahlásit chybu nebo navrhnout vylepšení',
     footer_license='Autor: Jiří Nečas · Licence GNU GPL 3.0',
-    footer_privacy='Tento web nepoužívá cookies ani sledování.',
 )
 
 T['sk'] = dict(
@@ -150,7 +148,6 @@ T['sk'] = dict(
     tip_text='V <b>{settings} → {background}</b> zapnite <b>{brown}</b> zhruba na 70 % hlasitosti. Jeho hlboké, stále hučanie hlas práve dostatočne stlmí, takže vás po zaspaní ďalšie slová tak ľahko znova nezobudia.',
     github='Aplikácia na GitHube', issues='Nahlásiť chybu alebo navrhnúť vylepšenie',
     footer_license='Autor: Jiří Nečas · Licencia GNU GPL 3.0',
-    footer_privacy='Tento web nepoužíva cookies ani sledovanie.',
 )
 
 T['de'] = dict(
@@ -194,7 +191,6 @@ T['de'] = dict(
     tip_text='Schalte unter <b>{settings} → {background}</b> <b>{brown}</b> mit etwa 70 % Lautstärke ein. Sein tiefes, gleichmäßiges Rauschen dämpft die Stimme gerade genug, sodass dich die nächsten Wörter nach dem Einschlafen nicht so leicht wieder wecken.',
     github='Die App auf GitHub', issues='Fehler melden oder Verbesserung vorschlagen',
     footer_license='Autor: Jiří Nečas · Lizenz GNU GPL 3.0',
-    footer_privacy='Diese Website verwendet keine Cookies und kein Tracking.',
 )
 
 T['es'] = dict(
@@ -238,7 +234,6 @@ T['es'] = dict(
     tip_text='En <b>{settings} → {background}</b>, activa <b>{brown}</b> a un 70 % de volumen. Su murmullo grave y constante suaviza la voz lo justo para que, una vez dormido, las siguientes palabras no te despierten tan fácilmente.',
     github='La aplicación en GitHub', issues='Informar de un error o sugerir una mejora',
     footer_license='Autor: Jiří Nečas · Licencia GNU GPL 3.0',
-    footer_privacy='Este sitio web no usa cookies ni seguimiento.',
 )
 
 T['fr'] = dict(
@@ -282,7 +277,6 @@ T['fr'] = dict(
     tip_text='Dans <b>{settings} → {background}</b>, activez <b>{brown}</b> à environ 70 % du volume. Son grondement grave et régulier adoucit juste assez la voix pour que les mots suivants risquent moins de vous réveiller une fois endormi.',
     github='L\'application sur GitHub', issues='Signaler un bug ou proposer une amélioration',
     footer_license='Auteur : Jiří Nečas · Licence GNU GPL 3.0',
-    footer_privacy='Ce site n\'utilise ni cookies ni suivi.',
 )
 
 T['it'] = dict(
@@ -326,7 +320,6 @@ T['it'] = dict(
     tip_text='In <b>{settings} → {background}</b> attiva <b>{brown}</b> a circa il 70 % del volume. Il suo brusio profondo e costante attenua la voce quanto basta perché, una volta addormentato, le parole successive non ti risveglino così facilmente.',
     github='L\'app su GitHub', issues='Segnala un errore o suggerisci un miglioramento',
     footer_license='Autore: Jiří Nečas · Licenza GNU GPL 3.0',
-    footer_privacy='Questo sito non usa cookie né tracciamento.',
 )
 
 T['nl'] = dict(
@@ -370,7 +363,6 @@ T['nl'] = dict(
     tip_text='Zet bij <b>{settings} → {background}</b> <b>{brown}</b> aan op ongeveer 70 % volume. Het diepe, gelijkmatige geruis dempt de stem net genoeg, zodat de volgende woorden je na het inslapen minder snel weer wakker maken.',
     github='De app op GitHub', issues='Een fout melden of een verbetering voorstellen',
     footer_license='Maker: Jiří Nečas · Licentie GNU GPL 3.0',
-    footer_privacy='Deze website gebruikt geen cookies en geen tracking.',
 )
 
 T['pl'] = dict(
@@ -414,7 +406,6 @@ T['pl'] = dict(
     tip_text='W <b>{settings} → {background}</b> włącz <b>{brown}</b> na około 70 % głośności. Jego głęboki, równy szum łagodzi głos na tyle, że po zaśnięciu kolejne słowa nie obudzą cię tak łatwo.',
     github='Aplikacja na GitHubie', issues='Zgłoś błąd lub zaproponuj ulepszenie',
     footer_license='Autor: Jiří Nečas · Licencja GNU GPL 3.0',
-    footer_privacy='Ta strona nie używa plików cookie ani śledzenia.',
 )
 
 T['pt'] = dict(
@@ -458,7 +449,6 @@ T['pt'] = dict(
     tip_text='Em <b>{settings} → {background}</b>, ative <b>{brown}</b> com cerca de 70 % do volume. O som grave e constante suaviza a voz na medida certa, para que as próximas palavras não acordem você com tanta facilidade depois de adormecer.',
     github='O app no GitHub', issues='Relatar um erro ou sugerir uma melhoria',
     footer_license='Autor: Jiří Nečas · Licença GNU GPL 3.0',
-    footer_privacy='Este site não usa cookies nem rastreamento.',
 )
 
 T['uk'] = dict(
@@ -502,7 +492,6 @@ T['uk'] = dict(
     tip_text='У <b>{settings} → {background}</b> увімкніть <b>{brown}</b> приблизно на 70 % гучності. Його глибокий рівний гул пом’якшує голос саме настільки, щоб після засинання наступні слова не будили вас так легко.',
     github='Застосунок на GitHub', issues='Повідомити про помилку або запропонувати покращення',
     footer_license='Автор: Jiří Nečas · Ліцензія GNU GPL 3.0',
-    footer_privacy='Цей сайт не використовує cookies і відстеження.',
 )
 
 # The app is called Usínátor in Czech and Slovak.
@@ -521,8 +510,14 @@ for lang in LANGS:
     d.update(how_text=a['technique_text'], how_1=a['how_to_1'], how_2=a['how_to_2'], how_3=a['how_to_3'])
     out[lang] = d
 
+# The address of each language for search engines (hreflang, canonical, sitemap). Czech and Slovak live on usinator.cz.
+INTL, CZ = 'https://imaginetosleep.pages.dev/', 'https://usinator.cz/'
+URLS = {l: CZ if l == 'cs' else (CZ if l == 'sk' else INTL) + '?lang=' + l for l in LANGS}
+URLS['en'] = INTL  # English is also the default page (x-default) shown to search engines
+
 js = ('// Generated by tools/website_texts.py from the texts there and app/src/main/res/values*/strings.xml. Do not edit.\n'
       'const LANG_NAMES = ' + json.dumps(NAMES, ensure_ascii=False) + ';\n'
+      'const LANG_URLS = ' + json.dumps(URLS) + ';\n'
       'const I18N = ' + json.dumps(out, ensure_ascii=False, indent=1) + ';\n')
 open(f'{ROOT}/website/i18n.js', 'w', encoding='utf8', newline='\n').write(js)
 print('website/i18n.js:', len(js), 'bytes,', len(LANGS), 'languages')
@@ -534,6 +529,21 @@ for k, v in en.items():
     page = re.sub(r'(<(\w+)[^>]*data-i18n="%s"[^>]*>)(.*?)(</\2>)' % k,
                   lambda m: m.group(1) + v + m.group(4), page, flags=re.S)
 page = re.sub(r'<title>.*?</title>', '<title>%s</title>' % en['title'], page)
+# Language versions for search engines; the same list on every page and both domains, as hreflang requires.
+alternates = ''.join(f'  <link rel="alternate" hreflang="{l}" href="{u.replace("&", "&amp;")}">\n' for l, u in URLS.items())
+alternates += f'  <link rel="alternate" hreflang="x-default" href="{INTL}">\n'
+page = re.sub(r'(  <link rel="alternate" hreflang[^\n]*\n)+', '', page)
+page = page.replace('  <link rel="icon"', alternates + '  <link rel="icon"', 1)
 page = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + en['description'], page)
 open(f'{ROOT}/website/index.html', 'w', encoding='utf8', newline='\n').write(page)
 print('website/index.html: English texts updated')
+
+# Sitemap with all language versions, for search engines (robots.txt points to it).
+links = ''.join(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{u}"/>\n' for l, u in URLS.items())
+links += f'    <xhtml:link rel="alternate" hreflang="x-default" href="{INTL}"/>\n'
+sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+           + ''.join(f'  <url>\n    <loc>{u}</loc>\n{links}  </url>\n' for u in URLS.values())
+           + '</urlset>\n')
+open(f'{ROOT}/website/sitemap.xml', 'w', encoding='utf8', newline='\n').write(sitemap)
+print('website/sitemap.xml:', len(URLS), 'addresses')
