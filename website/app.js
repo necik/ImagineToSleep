@@ -16,6 +16,31 @@
   // The Czech domain usinator.cz shows Czech, as if ?lang=cs were in the address.
   var CZECH_DOMAIN = /(^|\.)usinator\.cz$/i.test(location.hostname);
 
+  // Czech and Slovak live on usinator.cz, the other languages on imaginetosleep.pages.dev. A language asked for
+  // on the other domain (by ?lang= or the picker) is shown on its own one. Only on the production addresses,
+  // so that preview deployments (xxx.imaginetosleep.pages.dev) and local copies stay testable in every language.
+  var PRODUCTION = CZECH_DOMAIN || location.hostname === 'imaginetosleep.pages.dev';
+  function bare(host) { return host.replace(/^www\./, ''); }
+  function elsewhere(lang) {
+    return PRODUCTION && bare(new URL(LANG_URLS[lang]).hostname) !== bare(location.hostname);
+  }
+  // The language stays in the address there, otherwise the browser language could win (e.g. English on pages.dev).
+  function addressOf(lang) {
+    var url = new URL(LANG_URLS[lang]);
+    if (lang !== 'cs') url.searchParams.set('lang', lang);
+    return url.href;
+  }
+  var asked = new URLSearchParams(location.search).get('lang');
+  if (asked && I18N[asked] && elsewhere(asked)) {
+    location.replace(addressOf(asked));
+    return;
+  }
+  // Without ?lang= the language comes from an earlier choice or the browser: Czech or Slovak on pages.dev go to usinator.cz.
+  if (!asked && elsewhere(detect())) {
+    location.replace(addressOf(detect()));
+    return;
+  }
+
   // ?lang=xx, then the visitor's earlier choice, then the browser languages, then English.
   function detect() {
     var q = new URLSearchParams(location.search).get('lang');
@@ -76,6 +101,10 @@
     select.appendChild(o);
   });
   select.addEventListener('change', function () {
+    if (elsewhere(select.value)) {
+      location.href = addressOf(select.value);
+      return;
+    }
     stored('lang', select.value);
     apply(select.value);
     // The address shows the language, so a copied link opens the page in the same language.
