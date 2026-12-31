@@ -511,7 +511,7 @@ for lang in LANGS:
     out[lang] = d
 
 # The address of each language for search engines (hreflang, canonical, sitemap). Czech and Slovak live on usinator.cz.
-INTL, CZ = 'https://imaginetosleep.pages.dev/', 'https://usinator.cz/'
+INTL, CZ = 'https://imaginetosleep.pages.dev/', 'https://www.usinator.cz/'
 URLS = {l: CZ if l == 'cs' else (CZ if l == 'sk' else INTL) + '?lang=' + l for l in LANGS}
 URLS['en'] = INTL  # English is also the default page (x-default) shown to search engines
 
