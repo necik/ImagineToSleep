@@ -19,6 +19,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -27,7 +28,9 @@ import androidx.compose.ui.unit.sp
 import cz.jirnec.imaginetosleep.BuildConfig
 import cz.jirnec.imaginetosleep.R
 
-private const val WEBSITE_URL = "https://imaginetosleep.jirnec.cz"
+/** The website: the Czech domain for Czech and Slovak (it shows the page in Czech), otherwise the international one. */
+private fun websiteUrl(language: String) =
+    if (language == "cs" || language == "sk") "https://usinator.cz" else "https://imaginetosleep.pages.dev"
 private const val GITHUB_URL = "https://github.com/necik/ImagineToSleep"
 
 @Composable
@@ -60,7 +63,7 @@ fun AboutScreen(onBack: () -> Unit) = SubScreen(stringResource(R.string.about), 
         GlassCard {
             Fact(R.string.author, "Jiří Nečas")
             Fact(R.string.license, "GNU GPL 3.0")
-            Link(R.string.website, WEBSITE_URL)
+            Link(R.string.website, websiteUrl(LocalConfiguration.current.locales[0].language))
             Link(R.string.source_code, GITHUB_URL)
         }
     }

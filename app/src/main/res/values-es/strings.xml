@@ -1,4 +1,5 @@
 <resources>
+    <string name="app_name">Imagine To Sleep</string>
     <string name="tagline">Imagina cada palabra.\nNo hagas una historia con ellas.</string>
     <string name="hours">horas</string>
     <string name="minutes">minutos</string>

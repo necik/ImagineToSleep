@@ -1,4 +1,5 @@
 <resources>
+    <string name="app_name">Usínátor</string>
     <string name="tagline">Každé slovo si představte.\nNetvořte z nich příběh.</string>
     <string name="hours">hodiny</string>
     <string name="minutes">minuty</string>

@@ -5,7 +5,9 @@
 
 An Android app that helps you fall asleep. It speaks random words at regular intervals and you picture each one. Unrelated images break the loop of worrying thoughts. The technique is known as *cognitive shuffle* (serial diverse imagining) and was described by Canadian cognitive scientist Luc Beaudoin.
 
-Website with download and installation guide: **https://imaginetosleep.jirnec.cz**
+In Czech and Slovak the app is called **Usínátor**.
+
+Website with download and installation guide: **https://imaginetosleep.pages.dev** (in Czech: **https://usinator.cz**)
 
 ## Features
 
@@ -75,7 +77,7 @@ The Dutch, French, German, Italian, Polish, Portuguese (Brazilian), Slovak, Span
 
 ## Website
 
-The static website in `website/` is published to GitHub Pages by `.github/workflows/pages.yml` on every push to `main` that changes it.
+The static website in `website/` is published by Cloudflare Pages, connected to this repository (output directory `website`, no build command), on every push to `main`. It is served at imaginetosleep.pages.dev and usinator.cz; on usinator.cz it is always in Czech unless `?lang=` says otherwise.
 
 - Texts in all languages live in `tools/website_texts.py`. Run `python tools/website_texts.py` after changing them or the app's strings: it writes `website/i18n.js` (button names and the technique description come from `strings.xml`) and the English text in `website/index.html`.
 - The language follows the browser, with English as fallback; the visitor can switch it. The download button points to the APK of the latest release (GitHub API).

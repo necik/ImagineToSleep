@@ -13,10 +13,14 @@
     } catch (e) { return null; }
   }
 
+  // The Czech domain usinator.cz shows Czech, as if ?lang=cs were in the address.
+  var CZECH_DOMAIN = /(^|\.)usinator\.cz$/i.test(location.hostname);
+
   // ?lang=xx, then the visitor's earlier choice, then the browser languages, then English.
   function detect() {
     var q = new URLSearchParams(location.search).get('lang');
     if (q && I18N[q]) return q;
+    if (CZECH_DOMAIN) return 'cs';
     var s = stored('lang');
     if (s && I18N[s]) return s;
     var list = navigator.languages || [navigator.language || 'en'];
@@ -66,8 +70,10 @@
   select.addEventListener('change', function () {
     stored('lang', select.value);
     apply(select.value);
+    // On the Czech domain the choice stays in the address, otherwise a reload would show Czech again.
     var url = new URL(location.href);
-    url.searchParams.delete('lang');
+    if (CZECH_DOMAIN && select.value !== 'cs') url.searchParams.set('lang', select.value);
+    else url.searchParams.delete('lang');
     history.replaceState(null, '', url);
   });
   apply(detect());

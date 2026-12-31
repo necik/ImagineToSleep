@@ -1,4 +1,5 @@
 <resources>
+    <string name="app_name">Imagine To Sleep</string>
     <string name="tagline">Уявіть кожне слово.\nНе складайте з них історію.</string>
     <string name="hours">години</string>
     <string name="minutes">хвилини</string>

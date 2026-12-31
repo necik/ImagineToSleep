@@ -66,7 +66,7 @@ T['en'] = dict(
 )
 
 T['cs'] = dict(
-    title='Imagine To Sleep – usínání s představováním slov',
+    title='Usínátor – usínání s představováním slov',
     description='Bezplatná aplikace pro Android, která pomáhá usnout: klidný hlas čte náhodná slova, která si snadno představíte.',
     language='Jazyk',
     headline='Usněte představováním si jednoduchých věcí',
@@ -85,7 +85,7 @@ T['cs'] = dict(
     f_stats='Jednoduchá statistika usínání a widget na plochu.',
     f_privacy='Aplikace nemá přístup k internetu a nesbírá žádná data. Vše zůstává ve vašem telefonu.',
     install_title='Instalace aplikace',
-    install_intro='Imagine To Sleep není v Obchodě Google Play. Stáhnete si ji tady jako soubor APK (instalační soubor aplikace pro Android) a nainstalujete sami. Zabere to minutu:',
+    install_intro='Usínátor není v Obchodě Google Play. Stáhnete si ho tady jako soubor APK (instalační soubor aplikace pro Android) a nainstalujete sami. Zabere to minutu:',
     install_1='Klepněte nahoře na <b>{download}</b> a stáhněte soubor.',
     install_2='Otevřete stažený soubor z oznámení nebo ze složky Stažené soubory.',
     install_3='Android se zeptá, zda povolit instalaci aplikací z tohoto zdroje (prohlížeče nebo správce souborů). Povolte to, vraťte se zpět a klepněte na Instalovat.',
@@ -99,8 +99,8 @@ T['cs'] = dict(
     voices_about='Supertonic je moderní řečový model jihokorejské firmy Supertone, zveřejněný jako otevřený model. Jeho třetí verze z roku 2026 mluví 31 jazyky, mezi nimi všemi jazyky této aplikace. Má 10 hlasů, 5 ženských a 5 mužských, a každý z nich mluví všemi jazyky. Supertonic běží celý v telefonu: po stažení hlasu nepotřebuje internet a nikam nic neposílá.',
     voices_1='Nainstalujte si z Obchodu Google Play aplikaci {bf}.',
     voices_2='Otevřete BookFusion Voice, stáhněte hlasy Supertonic a vyberte ten, který se vám líbí.',
-    voices_3='V Imagine To Sleep otevřete <b>{settings} → {voice}</b> a klepněte na <b>{tts}</b>. Jako preferovaný modul vyberte BookFusion Voice.',
-    voices_4='Vraťte se do Imagine To Sleep. V <b>{settings} → {voice}</b> se teď ukazuje BookFusion Voice. Klepnutím na <b>{sample}</b> si hlas poslechnete.',
+    voices_3='V Usínátoru otevřete <b>{settings} → {voice}</b> a klepněte na <b>{tts}</b>. Jako preferovaný modul vyberte BookFusion Voice.',
+    voices_4='Vraťte se do Usínátoru. V <b>{settings} → {voice}</b> se teď ukazuje BookFusion Voice. Klepnutím na <b>{sample}</b> si hlas poslechnete.',
     voices_button='Získat BookFusion Voice',
     tip_title='Tip: hnědý šum',
     tip_text='V <b>{settings} → {background}</b> zapněte <b>{brown}</b> zhruba na 70 % hlasitosti. Jeho hluboké, stálé hučení hlas právě dostatečně ztlumí, takže vás po usnutí další slova tak snadno znovu neprobudí.',
@@ -110,7 +110,7 @@ T['cs'] = dict(
 )
 
 T['sk'] = dict(
-    title='Imagine To Sleep – zaspávanie s predstavovaním slov',
+    title='Usínátor – zaspávanie s predstavovaním slov',
     description='Bezplatná aplikácia pre Android, ktorá pomáha zaspať: pokojný hlas číta náhodné slová, ktoré si ľahko predstavíte.',
     language='Jazyk',
     headline='Zaspite predstavovaním si jednoduchých vecí',
@@ -129,7 +129,7 @@ T['sk'] = dict(
     f_stats='Jednoduchá štatistika zaspávania a widget na plochu.',
     f_privacy='Aplikácia nemá prístup na internet a nezbiera žiadne údaje. Všetko zostáva vo vašom telefóne.',
     install_title='Inštalácia aplikácie',
-    install_intro='Imagine To Sleep nie je v Obchode Google Play. Stiahnete si ju tu ako súbor APK (inštalačný súbor aplikácie pre Android) a nainštalujete sami. Zaberie to minútu:',
+    install_intro='Usínátor nie je v Obchode Google Play. Stiahnete si ho tu ako súbor APK (inštalačný súbor aplikácie pre Android) a nainštalujete sami. Zaberie to minútu:',
     install_1='Ťuknite hore na <b>{download}</b> a stiahnite súbor.',
     install_2='Otvorte stiahnutý súbor z upozornenia alebo z priečinka Stiahnuté súbory.',
     install_3='Android sa opýta, či povoliť inštaláciu aplikácií z tohto zdroja (prehliadača alebo správcu súborov). Povoľte to, vráťte sa späť a ťuknite na Inštalovať.',
@@ -143,8 +143,8 @@ T['sk'] = dict(
     voices_about='Supertonic je moderný rečový model juhokórejskej firmy Supertone, zverejnený ako otvorený model. Jeho tretia verzia z roku 2026 hovorí 31 jazykmi, medzi nimi všetkými jazykmi tejto aplikácie. Má 10 hlasov, 5 ženských a 5 mužských, a každý z nich hovorí všetkými jazykmi. Supertonic beží celý v telefóne: po stiahnutí hlasu nepotrebuje internet a nikam nič neposiela.',
     voices_1='Nainštalujte si z Obchodu Google Play aplikáciu {bf}.',
     voices_2='Otvorte BookFusion Voice, stiahnite hlasy Supertonic a vyberte ten, ktorý sa vám páči.',
-    voices_3='V Imagine To Sleep otvorte <b>{settings} → {voice}</b> a ťuknite na <b>{tts}</b>. Ako preferovaný nástroj vyberte BookFusion Voice.',
-    voices_4='Vráťte sa do Imagine To Sleep. V <b>{settings} → {voice}</b> sa teraz zobrazuje BookFusion Voice. Ťuknutím na <b>{sample}</b> si hlas vypočujete.',
+    voices_3='V Usínátore otvorte <b>{settings} → {voice}</b> a ťuknite na <b>{tts}</b>. Ako preferovaný nástroj vyberte BookFusion Voice.',
+    voices_4='Vráťte sa do Usínátora. V <b>{settings} → {voice}</b> sa teraz zobrazuje BookFusion Voice. Ťuknutím na <b>{sample}</b> si hlas vypočujete.',
     voices_button='Získať BookFusion Voice',
     tip_title='Tip: hnedý šum',
     tip_text='V <b>{settings} → {background}</b> zapnite <b>{brown}</b> zhruba na 70 % hlasitosti. Jeho hlboké, stále hučanie hlas práve dostatočne stlmí, takže vás po zaspaní ďalšie slová tak ľahko znova nezobudia.',
@@ -504,6 +504,10 @@ T['uk'] = dict(
     footer_license='Автор: Jiří Nečas · Ліцензія GNU GPL 3.0',
     footer_privacy='Цей сайт не використовує cookies і відстеження.',
 )
+
+# The app is called Usínátor in Czech and Slovak.
+for lang in T:
+    T[lang]['app_name'] = 'Usínátor' if lang in ('cs', 'sk') else 'Imagine To Sleep'
 
 out = {}
 keys = set(T['en'])
