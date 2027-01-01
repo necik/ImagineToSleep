@@ -81,6 +81,7 @@ The static website in `website/` is published by Cloudflare Pages, connected to 
 
 - Texts in all languages live in `tools/website_texts.py`. Run `python tools/website_texts.py` after changing them or the app's strings: it writes `website/i18n.js` (button names and the technique description come from `strings.xml`) and the English text in `website/index.html`.
 - The language follows the browser, with English as fallback; the visitor can switch it. The download button points to the APK of the latest release (GitHub API).
+- Visits are counted by Cloudflare Web Analytics, separately for each domain: on usinator.cz by the automatic setup of the Cloudflare proxy, on imaginetosleep.pages.dev by the script added in `app.js`. Keep Web Analytics off in the Pages project: it adds a second script on usinator.cz and the visits there stop being counted.
 - Screenshots: `./gradlew -I C:/android_projects/gradle-home/init.gradle testDebugUnitTest --tests '*WebsiteShots*' -Proborazzi.test.record=true` writes them to `app/build/screenshots/web/`; copy them to `website/img/`.
 
 ## Sound and font

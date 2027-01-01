@@ -41,6 +41,18 @@
     return;
   }
 
+  // Cloudflare Web Analytics for imaginetosleep.pages.dev. Only there: usinator.cz gets its own script from the
+  // Cloudflare proxy, and two scripts on one page disable each other. For the same reason Web Analytics has to stay
+  // off in the Pages project (it adds its script on both domains). Placed after the redirects above, so a visitor
+  // sent to the other domain is counted only there.
+  if (location.hostname === 'imaginetosleep.pages.dev') {
+    var beacon = document.createElement('script');
+    beacon.type = 'module';
+    beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    beacon.setAttribute('data-cf-beacon', '{"token": "b06653bab274436b8a16c531461f25c5"}');
+    document.head.appendChild(beacon);
+  }
+
   // ?lang=xx, then the visitor's earlier choice, then the browser languages, then English.
   function detect() {
     var q = new URLSearchParams(location.search).get('lang');
